@@ -1,0 +1,236 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-11-28T01:20:30Z" agent="ChatGPT" version="24.7.17" type="device">
+  <diagram id="aws-ha-webapp" name="AWS HA Web Application">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="AWS HIGHLY AVAILABLE WEB APPLICATION" style="text;html=1;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="40" y="18" width="1000" height="38" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Reference architecture • Multi-AZ web tier • Private application and database tiers • Managed security and observability" style="text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#475569;" vertex="1" parent="1">
+          <mxGeometry x="42" y="55" width="1200" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="users" value="Users / Browsers" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#64748b;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#1e293b;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="55" y="130" width="150" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="route53" value="Amazon Route 53\nDNS routing" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#0c4a6e;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="250" y="125" width="160" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="waf" value="AWS WAF\nWeb ACL" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff1e6;strokeColor=#f59e0b;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#7c2d12;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="475" y="125" width="145" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="cloudfront" value="Amazon CloudFront\nCDN / TLS edge" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#0c4a6e;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="680" y="125" width="165" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="s3static" value="Amazon S3\nStatic assets / uploads" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#14532d;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="940" y="125" width="180" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="shield" value="AWS Shield Standard\nDDoS protection" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff1e6;strokeColor=#f59e0b;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#7c2d12;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="125" width="180" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc" value="AWS REGION • VPC 10.0.0.0/16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8fafc;strokeColor=#64748b;strokeWidth=2;dashed=1;verticalAlign=top;align=left;spacingTop=12;spacingLeft=12;fontSize=15;fontStyle=1;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="35" y="235" width="1190" height="575" as="geometry" />
+        </mxCell>
+        <mxCell id="igw" value="Internet Gateway" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#0c4a6e;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="vpc">
+          <mxGeometry x="75" y="275" width="145" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="nat1" value="NAT Gateway A" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff1e6;strokeColor=#f59e0b;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#7c2d12;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="vpc">
+          <mxGeometry x="250" y="275" width="140" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="nat2" value="NAT Gateway B" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff1e6;strokeColor=#f59e0b;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#7c2d12;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="vpc">
+          <mxGeometry x="415" y="275" width="140" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="az1" value="Availability Zone A" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#eff6ff;strokeColor=#60a5fa;strokeWidth=2;verticalAlign=top;align=left;spacingTop=10;spacingLeft=10;fontSize=14;fontStyle=1;fontColor=#1e3a8a;" vertex="1" parent="vpc">
+          <mxGeometry x="70" y="365" width="535" height="405" as="geometry" />
+        </mxCell>
+        <mxCell id="az2" value="Availability Zone B" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f0fdf4;strokeColor=#4ade80;strokeWidth=2;verticalAlign=top;align=left;spacingTop=10;spacingLeft=10;fontSize=14;fontStyle=1;fontColor=#14532d;" vertex="1" parent="vpc">
+          <mxGeometry x="630" y="365" width="555" height="405" as="geometry" />
+        </mxCell>
+        <mxCell id="pubA" value="PUBLIC SUBNET A • 10.0.1.0/24" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#fb923c;dashed=1;verticalAlign=top;align=left;spacingTop=8;spacingLeft=8;fontSize=12;fontStyle=1;fontColor=#9a3412;" vertex="1" parent="az1">
+          <mxGeometry x="95" y="410" width="485" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="albA" value="ALB node A\nHTTPS listener" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff1e6;strokeColor=#f59e0b;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#7c2d12;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="az1">
+          <mxGeometry x="230" y="445" width="210" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="privA" value="PRIVATE APP SUBNET A • 10.0.11.0/24" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f3ff;strokeColor=#a78bfa;dashed=1;verticalAlign=top;align=left;spacingTop=8;spacingLeft=8;fontSize=12;fontStyle=1;fontColor=#5b21b6;" vertex="1" parent="az1">
+          <mxGeometry x="95" y="535" width="485" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="ec2A" value="EC2 app instance A\nAuto Scaling Group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#0c4a6e;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="az1">
+          <mxGeometry x="230" y="570" width="210" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="dbA" value="RDS primary / standby role\nMulti-AZ managed placement" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#14532d;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="az1">
+          <mxGeometry x="165" y="675" width="330" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="pubB" value="PUBLIC SUBNET B • 10.0.2.0/24" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff7ed;strokeColor=#fb923c;dashed=1;verticalAlign=top;align=left;spacingTop=8;spacingLeft=8;fontSize=12;fontStyle=1;fontColor=#9a3412;" vertex="1" parent="az2">
+          <mxGeometry x="655" y="410" width="505" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="albB" value="ALB node B\nHTTPS listener" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff1e6;strokeColor=#f59e0b;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#7c2d12;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="az2">
+          <mxGeometry x="805" y="445" width="210" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="privB" value="PRIVATE APP SUBNET B • 10.0.12.0/24" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f3ff;strokeColor=#a78bfa;dashed=1;verticalAlign=top;align=left;spacingTop=8;spacingLeft=8;fontSize=12;fontStyle=1;fontColor=#5b21b6;" vertex="1" parent="az2">
+          <mxGeometry x="655" y="535" width="505" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="ec2B" value="EC2 app instance B\nAuto Scaling Group" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#0c4a6e;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="az2">
+          <mxGeometry x="805" y="570" width="210" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="dbB" value="RDS Multi-AZ standby\nSynchronous replication" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#14532d;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="az2">
+          <mxGeometry x="765" y="675" width="330" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="rds" value="Amazon RDS\nMulti-AZ DB subnet group\nAutomated backups / encryption" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#14532d;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="280" width="235" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="Amazon S3\nPrivate object storage\nVersioning + lifecycle" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#14532d;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="420" width="235" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="secrets" value="AWS Secrets Manager\nDB credentials / rotation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#4c1d95;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="545" width="235" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="kms" value="AWS KMS\nEncryption keys" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#4c1d95;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1290" y="650" width="235" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="ops" value="SECURITY, GOVERNANCE &amp; OPERATIONS" style="text;html=1;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#0f172a;" vertex="1" parent="1">
+          <mxGeometry x="40" y="845" width="1485" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="iam" value="AWS IAM\nRoles / least privilege" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#4c1d95;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="55" y="890" width="175" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="sg" value="Security Groups\nALB → app → DB only" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff1e6;strokeColor=#f59e0b;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#7c2d12;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="260" y="890" width="190" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="cloudwatch" value="Amazon CloudWatch\nMetrics / logs / alarms" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e0f2fe;strokeColor=#0284c7;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#0c4a6e;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="480" y="890" width="210" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="cloudtrail" value="AWS CloudTrail\nAPI audit events" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#64748b;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#1e293b;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="720" y="890" width="190" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="config" value="AWS Config\nResource compliance" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f1f5f9;strokeColor=#64748b;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#1e293b;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="945" y="890" width="190" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="backup" value="AWS Backup\nBackup policies / recovery" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dcfce7;strokeColor=#16a34a;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#14532d;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1170" y="890" width="210" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="iac" value="Terraform / CloudFormation\nRepeatable deployment" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ede9fe;strokeColor=#7c3aed;strokeWidth=2;fontSize=12;fontStyle=1;fontColor=#4c1d95;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1400" y="890" width="170" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="note1" value="Routing: public subnets route internet-bound traffic through the Internet Gateway. Private app subnets use a NAT Gateway for outbound-only internet access (for patching / external APIs)." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#fbbf24;fontSize=11;fontColor=#78350f;align=left;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="65" y="790" width="1120" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="note2" value="Production hardening: use ACM certificates, TLS 1.2+, private DB access, encrypted volumes and buckets, WAF managed rules, centralized logs, tested backups, and multi-AZ capacity." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#fbbf24;fontSize=11;fontColor=#78350f;align=left;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="740" width="300" height="75" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" value="DNS query" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="users" target="route53">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" value="DNS" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="route53" target="cloudfront">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" value="HTTP(S) request" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d97706;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="cloudfront" target="waf">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" value="Allowed origin traffic" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d97706;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="waf" target="albA">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d97706;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="waf" target="albB">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" value="Static content" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="cloudfront" target="s3static">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e7" value="DDoS layer" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d97706;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="shield" target="cloudfront">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" value="Internet ingress" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="igw" target="albA">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="igw" target="albB">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e10" value="Target group / health checks" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="albA" target="ec2A">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" value="Target group / health checks" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="albB" target="ec2B">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" value="TLS / DB port" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16a34a;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ec2A" target="dbA">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" value="TLS / DB port" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16a34a;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ec2B" target="dbA">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" value="Multi-AZ replication" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16a34a;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="dbA" target="dbB">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e15" value="Private S3 access via VPC endpoint" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16a34a;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="ec2A" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16a34a;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="ec2B" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e17" value="Outbound only" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d97706;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="nat1" target="igw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d97706;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="nat2" target="igw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e19" value="Private subnet egress" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d97706;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="ec2A" target="nat1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e20" value="Private subnet egress" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d97706;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="ec2B" target="nat2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e21" value="DB subnet group" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16a34a;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="rds" target="dbA">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e22" value="Retrieve DB secret" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7c3aed;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="secrets" target="ec2A">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7c3aed;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="secrets" target="ec2B">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e24" value="Encrypt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7c3aed;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="kms" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e25" value="Encrypt" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7c3aed;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="kms" target="rds">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e26" value="Instance role" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7c3aed;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="iam" target="ec2A">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e27" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#7c3aed;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="iam" target="ec2B">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e28" value="Ingress / tier boundaries" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d97706;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="sg" target="albA">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e29" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d97706;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="sg" target="ec2A">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e30" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#d97706;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="sg" target="dbA">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e31" value="Metrics / logs" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="cloudwatch" target="ec2A">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e32" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="cloudwatch" target="ec2B">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e33" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#0284c7;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="cloudwatch" target="rds">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e34" value="API activity" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="cloudtrail" target="iam">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e35" value="Configuration history" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="config" target="vpc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e36" value="Backup / restore" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#16a34a;strokeWidth=2;endArrow=block;endFill=1;fontSize=11;fontColor=#334155;labelBackgroundColor=#ffffff;dashed=1;dashPattern=6 4;" edge="1" parent="1" source="backup" target="rds">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="LEGEND\nOrange = edge / network\nBlue = compute / delivery\nGreen = data / storage\nPurple = identity / secrets / encryption\nDashed arrows = supporting / management flows" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fffbeb;strokeColor=#fbbf24;fontSize=11;fontColor=#78350f;align=left;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1260" y="18" width="300" height="145" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
