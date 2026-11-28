@@ -1,15 +1,15 @@
-# AWS Infrastructure Documentation
+# AWS Retail E-Commerce Infrastructure Documentation
 
-This directory contains technical documentation for
-the highly available, scalable, and secure AWS
-web infrastructure project.
+## Project Overview
+
+This directory contains technical documentation for the design, deployment, configuration, and validation of a highly available AWS retail e-commerce infrastructure.
 
 ## Project Objectives
 
 - Design highly available cloud infrastructure.
-- Deploy resources across multiple Availability Zones.
+- Deploy application resources across multiple Availability Zones.
 - Implement secure network segmentation.
-- Configure automatic infrastructure scaling.
+- Configure load balancing and automatic scaling.
 - Validate application availability and performance.
 
 ## Documentation Scope
@@ -17,7 +17,7 @@ web infrastructure project.
 - Business and technical requirements
 - Architecture design decisions
 - AWS resource configuration
-- Network topology and IP addressing
+- VPC network topology and IP addressing
 - Security Group configuration
 - Load balancing configuration
 - Auto Scaling policies
@@ -27,13 +27,15 @@ web infrastructure project.
 
 ## Planned Documentation Deliverables
 
-- Technical design document
-- Step-by-step deployment guide
-- Infrastructure configuration reference
-- Security configuration guide
-- Operational and troubleshooting guide
+1. Project overview
+2. Architecture design document
+3. Network design and configuration
+4. Security configuration guide
+5. Step-by-step deployment guide
+6. Testing and validation report
+7. Operational and troubleshooting guide
 
 ## Implementation Status
 
-Detailed documentation will be added based on
-the implemented and validated infrastructure.
+Documentation will distinguish between resources actually deployed and validated, and proposed architectural components.
+
