@@ -1,38 +1,57 @@
-# Terraform Infrastructure as Code
+# AWS Retail E-Commerce — Terraform Infrastructure
 
-This directory is reserved for Terraform configurations
-for deploying and managing the AWS high-availability
-infrastructure.
+## 1. Project Overview
 
-## Planned Infrastructure Components
+This directory contains the Infrastructure as Code (IaC) configuration for provisioning and managing the AWS Retail E-Commerce infrastructure using Terraform.
+
+The objective is to create a reusable, scalable, secure and highly available AWS environment.
+
+## 2. Infrastructure Components
 
 - Amazon Virtual Private Cloud (VPC)
-- Public and private subnets
-- Internet Gateway and NAT Gateway
+- Public and private subnets across two Availability Zones
+- Internet Gateway
+- NAT Gateway
 - Route tables
 - Security Groups
 - Application Load Balancer
 - EC2 Launch Template
-- Auto Scaling Group
+- EC2 Auto Scaling Group
 - Amazon CloudWatch
 
-## Planned Terraform Files
+## 3. Terraform Project Structure
 
-- main.tf
-- variables.tf
-- outputs.tf
-- providers.tf
-- versions.tf
-- terraform.tfvars.example
+| File | Purpose |
+|---|---|
+| versions.tf | Terraform and provider version constraints |
+| providers.tf | AWS provider configuration |
+| main.tf | AWS resource definitions |
+| variables.tf | Input variable declarations |
+| outputs.tf | Deployment outputs |
+| terraform.tfvars.example | Example variable values |
 
-## Security Best Practices
+## 4. Deployment Workflow
+
+1. Configure Terraform and AWS credentials securely.
+2. Initialize Terraform.
+3. Validate configuration.
+4. Generate and review an execution plan.
+5. Apply approved infrastructure changes.
+6. Verify deployed AWS resources.
+7. Record deployment evidence.
+8. Destroy temporary resources when no longer required.
+
+## 5. Security Practices
 
 - Never commit AWS credentials or access keys.
-- Exclude Terraform state files from version control.
-- Never commit sensitive variable values.
-- Apply the principle of least privilege.
+- Exclude Terraform state files from Git.
+- Do not commit sensitive variable values.
+- Apply least-privilege IAM permissions.
+- Protect Terraform state.
+- Review execution plans before applying changes.
 
-## Implementation Status
+## 6. Implementation Status
 
-Terraform automation is planned. Configuration files
-will be added after implementation and validation.
+Terraform configuration will be developed and validated incrementally.
+
+Resources will only be identified as deployed after successful provisioning and verification in AWS.
