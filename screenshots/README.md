@@ -1,45 +1,49 @@
-# AWS Infrastructure Deployment Screenshots
+# AWS Retail E-Commerce — Implementation Evidence
 
-This directory contains visual evidence of the
-AWS infrastructure deployment, configuration,
-and validation.
+## 1. Purpose
 
-## Screenshot Categories
+This directory stores screenshots demonstrating the actual deployment, configuration, and testing of the AWS Retail E-Commerce infrastructure.
 
-- Amazon VPC configuration
-- Public and private subnets
-- Availability Zones
-- Internet Gateway and NAT Gateway
-- Route tables
-- Security Groups
-- EC2 instances
-- Application Load Balancer
-- Target Group health checks
-- Auto Scaling Group configuration
-- Application accessibility
-- Load testing and automatic scaling
-- Amazon CloudWatch monitoring
+## 2. Screenshot Categories
 
-## Screenshot Naming Convention
+| Category | Evidence Required |
+|---|---|
+| VPC Networking | VPC configuration and CIDR |
+| Subnets | Public and private subnet configuration |
+| Internet Connectivity | Internet Gateway and route tables |
+| NAT Gateway | NAT deployment and routing |
+| Security | Security Groups and Network ACLs |
+| EC2 | Instance configuration and health |
+| Load Balancing | Application Load Balancer |
+| Target Groups | Target registration and health |
+| Auto Scaling | Launch templates and scaling activities |
+| Testing | Application accessibility and failover |
+| Monitoring | CloudWatch metrics and alarms |
+
+## 3. File Naming Convention
 
 - 01-vpc-configuration.png
 - 02-subnet-configuration.png
-- 03-route-tables.png
-- 04-security-groups.png
-- 05-ec2-instances.png
-- 06-application-load-balancer.png
-- 07-target-group-health.png
-- 08-auto-scaling-group.png
-- 09-application-validation.png
-- 10-load-testing.png
+- 03-internet-gateway.png
+- 04-route-tables.png
+- 05-security-groups.png
+- 06-ec2-instances.png
+- 07-application-load-balancer.png
+- 08-target-group-health.png
+- 09-auto-scaling-configuration.png
+- 10-scaling-validation.png
 - 11-cloudwatch-monitoring.png
 
-## Security and Privacy
+## 4. Evidence Requirements
 
-Sensitive information must be removed or masked
-before uploading screenshots.
+- Screenshots must originate from the actual AWS environment.
+- Each screenshot must demonstrate a specific configuration or test.
+- Sensitive information must be masked.
+- Screenshots must correspond to the Retail E-Commerce project.
+- Proposed resources must not be presented as deployed resources.
 
-## Implementation Status
+## 5. Implementation Status
 
-Screenshots will be uploaded as evidence of
-completed and validated infrastructure tasks.
+Evidence will be added progressively as AWS infrastructure resources are deployed and validated.
+
+No implementation or testing result will be marked successful without supporting evidence..
