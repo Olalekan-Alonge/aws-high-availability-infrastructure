@@ -44,6 +44,4 @@ This directory stores screenshots demonstrating the actual deployment, configura
 
 ## 5. Implementation Status
 
-Evidence will be added progressively as AWS infrastructure resources are deployed and validated.
-
-No implementation or testing result will be marked successful without supporting evidence..
+The four agreed tests are complete as of December 2, 2026. Observed terminal output and supplied chat screenshots are summarized in [Operational Guide section 15](../documentation/07-operational-guide.md#15-controlled-operational-tests--december-2-2026). This update does not copy screenshots from the user's Desktop or claim this folder contains a complete evidence archive. Only observed results are marked passed.

@@ -25,5 +25,5 @@ Technical documentation for the design, deployment, security, testing, and opera
 
 ## Implementation Status
 
-This documentation includes proposed design and deployment procedures. Actual implementation and testing results must be supported by deployment evidence.
+The deployed demonstration and four agreed operational tests are complete as of December 2, 2026. The [results register](06-testing-and-validation.md) summarizes outcomes; [Operational Guide section 15](07-operational-guide.md#15-controlled-operational-tests--december-2-2026) records evidence, scope, cleanup, and the final no-changes Terraform plan. Capacity reduction was manual and recovery covered the storefront file. Broader reference-design scenarios are not additional completion requirements.
 

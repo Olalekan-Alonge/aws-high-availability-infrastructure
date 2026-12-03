@@ -63,4 +63,4 @@ The proposed architecture uses a three-tier design across two Availability Zones
 
 ## Implementation Status
 
-This is a reference architecture. Individual services and configurations marked as proposed must be validated against the actual AWS deployment before being classified as implemented.
+This remains a reference architecture. The deployed storefront and four agreed operational tests are complete as of December 2, 2026; see [verified scope and evidence](../documentation/07-operational-guide.md#15-controlled-operational-tests--december-2-2026). The deployed stack includes ALB, EC2 Auto Scaling, NAT gateways, ACM, WAF, CloudWatch, and SNS in us-east-2, with DNS at Dynadot and an S3 release object. RDS, CloudFront, and Route 53 are not confirmed deployed components. Broader design scenarios are not outstanding acceptance requirements for the completed tests.

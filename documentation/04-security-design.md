@@ -107,6 +107,6 @@ Verify service deployment before reporting these controls as operational.
 
 ## 11. Implementation Status
 
-This document describes the security design and recommended controls.
+This document describes the security design and recommended controls. HTTPS/ACM and WAF are deployed. The agreed controlled WAF test passed on December 2, with a normal 200 response, missing-header 403, and rule-metric corroboration. All four agreed operational tests are complete; see [operational evidence and scope](07-operational-guide.md#15-controlled-operational-tests--december-2-2026). This is not a claim that every recommended security control has been audited.
 
 The actual IAM policies, Security Groups, Network ACLs, encryption settings, certificates, and monitoring services must be verified against the deployed AWS environment before being classified as implemented.

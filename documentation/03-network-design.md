@@ -111,7 +111,7 @@ The design should account for:
 
 ## 12. Implementation and Verification Status
 
-This document describes the proposed network design.
+This document describes the proposed network design, including addressing examples that are not a verified inventory. The deployed demonstration and four agreed tests are complete; see [operational evidence](07-operational-guide.md#15-controlled-operational-tests--december-2-2026). The active VPC is `vpc-0a285d8db2339e7bb` in us-east-2; NAT gateways and public/private subnet resources were included in the final no-changes Terraform refresh.
 
 The VPC CIDR, subnet CIDRs, route tables, NAT Gateway deployment, Security Groups and Network ACL rules must be compared with the actual AWS environment before being reported as deployed.
 

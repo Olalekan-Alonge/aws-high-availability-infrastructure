@@ -52,5 +52,6 @@ high-availability infrastructure project.
 
 ## Implementation Status
 
-Test results will be documented using actual
-infrastructure validation evidence.
+The four agreed operational tests and cleanup are complete as of December 2, 2026: CPU-triggered scale-out, controlled WAF blocking, storefront-file restoration from S3, and real ALB-error detection with email and automatic alarm recovery. Capacity was manually returned to two healthy originals. Temporary AWS test resources were removed; the final Terraform plan reported no changes.
+
+See the [results register](../documentation/06-testing-and-validation.md) and [evidence](../documentation/07-operational-guide.md#15-controlled-operational-tests--december-2-2026). The broader scenarios above, including automatic scale-in and failure simulation, are optional future validation rather than unfinished steps in the completed four-test sequence.

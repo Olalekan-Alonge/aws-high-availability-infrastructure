@@ -42,3 +42,25 @@ terraform.rc
 # Optional: ignore plan files saved before destroying Terraform configuration
 # Uncomment the line below if you want to ignore planout files.
 # planout
+
+# Saved plans can contain secrets
+*.tfplan
+tfplan
+planout
+
+# Credentials and local secret files
+.aws/
+*.pem
+*.key
+*.p12
+*.pfx
+.env
+.env.*
+!.env.example
+
+# macOS metadata
+.DS_Store
+
+# Local reference archives and editor/source backups
+local-reference-backups/
+*.bak

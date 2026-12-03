@@ -52,6 +52,4 @@ The objective is to create a reusable, scalable, secure and highly available AWS
 
 ## 6. Implementation Status
 
-Terraform configuration will be developed and validated incrementally.
-
-Resources will only be identified as deployed after successful provisioning and verification in AWS.
+This directory is reference configuration. The verified active deployment is in `../retail-ecommerce-personal/`; do not apply this sibling configuration as a continuation of that deployment. The four agreed tests and cleanup are complete, and the active configuration's December 2 final plan reported no changes. See [operational evidence](../documentation/07-operational-guide.md#15-controlled-operational-tests--december-2-2026).

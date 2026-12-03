@@ -4,7 +4,7 @@
 
 This document defines the testing procedures for validating the availability, scalability, connectivity, and security of the AWS retail e-commerce infrastructure.
 
-Testing results must be supported by actual AWS console evidence.
+The four agreed operational tests are complete as of December 2, 2026. Results are supported by observed AWS CLI output, HTTP checks, checksums, and supplied console/email screenshots. Detailed evidence is recorded in [Operational Guide, section 15](07-operational-guide.md#15-controlled-operational-tests--december-2-2026).
 
 ## 2. Network Connectivity Testing
 
@@ -49,7 +49,7 @@ Verify:
 
 Expected result: The Auto Scaling Group increases capacity according to its configured policy.
 
-### Scale-In Test
+### Automatic Scale-In — optional additional exercise
 
 1. Stop the test workload.
 2. Allow the scaling cooldown or warm-up period to complete.
@@ -57,6 +57,8 @@ Expected result: The Auto Scaling Group increases capacity according to its conf
 4. Verify that excess instances are terminated according to the configured policy.
 
 Expected result: The Auto Scaling Group returns toward its desired capacity.
+
+Recorded cleanup for the completed CPU test used explicit termination with desired-capacity decrement. It restored two healthy original servers and their prior protection settings. Automatic policy-driven scale-in is not a completion requirement for the four agreed tests and was not demonstrated by that cleanup.
 
 ## 6. Availability Testing
 
@@ -94,21 +96,25 @@ Record relevant observations and screenshots.
 
 | Test ID | Test Description | Result | Evidence |
 |---|---|---|---|
-| NET-01 | VPC connectivity | Pending | Screenshot |
-| ALB-01 | Target health | Pending | Screenshot |
-| EC2-01 | Instance health | Pending | Screenshot |
-| ASG-01 | Scale-out | Pending | Screenshot |
-| ASG-02 | Scale-in | Pending | Screenshot |
-| HA-01 | Multi-AZ availability | Pending | Screenshot |
-| SEC-01 | Security Group validation | Pending | Screenshot |
-| MON-01 | CloudWatch monitoring | Pending | Screenshot |
+| ALB-01 | Target health and public HTTPS | Passed | Both original targets healthy; public HTTP 200 |
+| EC2-01 | Instance health and bootstrap | Passed | Healthy/InService servers; Apache and release checksum verified |
+| ASG-01 | CPU-triggered automatic scale-out | Passed | High alarm triggered policy at 08:09:06, December 2; capacity 2 → 3 |
+| ASG-02 | Test capacity cleanup | Completed manually | Temporary instance terminated; desired 2; original protection restored |
+| WAF-01 | Controlled missing-User-Agent block | Passed within stated scope | Normal 200, test 403, NoUserAgent_HEADER blocked-request metrics |
+| REC-01 | Storefront restoration from S3 | Passed | Approved release restored on one server; file and HTTP-response SHA-256 matched |
+| MON-01 | Actual ALB 5xx detection and email | Passed | 37 intentional errors; threshold-driven ALARM at 13:09:45; email received |
+| MON-02 | Automatic alarm recovery | Passed | OK at 13:18:45; public HTTPS 200 |
+| CLEAN-01 | Temporary AWS test resources | Removed and verified | Test EC2 terminated, listener rule absent, temporary target group not found |
+| IAC-01 | Post-test Terraform plan | Passed | No changes; no apply required |
+
+Broader network/security audits, AZ-failure simulations, automatic scale-in, and complete infrastructure disaster recovery are outside the completed four-test scope. The original scenario lists above describe possible validation work, not additional outstanding acceptance criteria. No database tier or payment backend was tested or implemented.
 
 ## 10. Testing Evidence
 
-Store actual test evidence in the repository's screenshots directory.
+Evidence summaries and command identifiers are retained in the operational guide. Screenshots supplied in chat have not been automatically copied into this directory. Do not claim a complete raw-output or screenshot archive exists.
 
 Do not mark a test as successful until the corresponding result has been observed and recorded.
 
 ## 11. Implementation Status
 
-This document defines the validation plan. Test outcomes remain pending until supported by actual deployment evidence.
+The agreed four-test validation sequence and cleanup are complete. Precise scope: automatic scale-out with manual return to baseline, one WAF blocking rule, restoration of the approved storefront file, and actual ALB-error detection with email and automatic alarm recovery. The final Terraform plan reported no changes. Ongoing operational tasks and optional broader tests do not reopen this completed sequence.

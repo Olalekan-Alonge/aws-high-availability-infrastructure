@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ATELIER NORD — Curated Essentials</title>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            stone: {
+              50: '#fafaf9',
+              100: '#f5f5f4',
+              200: '#e7e5e4',
+              300: '#d6d3d1',
+              400: '#a8a29e',
+              500: '#78716c',
+              600: '#57534e',
+              700: '#44403c',
+              800: '#292524',
+              900: '#1c1917',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Custom Subtle Animations & Studio Transitions */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes badgePop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.32); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .card-enter {
+      animation: fadeSlideUp 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .badge-pulse {
+      animation: badgePop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .product-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.25s ease;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 35px -12px rgba(28, 25, 23, 0.08),
+                  0 8px 16px -8px rgba(28, 25, 23, 0.04);
+    }
+
+    .product-card:hover .product-png {
+      transform: scale(1.06);
+    }
+
+    .product-png {
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Slide-over Cart Drawer Transitions */
+    .drawer-backdrop {
+      transition: opacity 0.3s ease, visibility 0.3s ease;
+    }
+
+    .drawer-panel {
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Hide scrollbar cleanly inside filter bar on mobile */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="bg-stone-50 text-stone-900 font-sans antialiased selection:bg-stone-900 selection:text-white">
+
+  <!-- Top Announcement Strip -->
+  <div class="bg-stone-900 text-stone-100 text-xs tracking-wide py-2 px-4 text-center">
+    Complimentary carbon-neutral shipping across Canada on orders over $150 &middot; Studio Drop 04
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-white/85 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo & Nav -->
+      <div class="flex items-center gap-8">
+        <a href="#" id="brandLogo" class="flex items-center gap-2.5 group focus:outline-none">
+          <div class="w-9 h-9 rounded-xl bg-stone-900 text-white flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 3L4 9v12h16V9l-8-6z" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M9 21V12h6v9" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <span class="font-bold tracking-tight text-lg sm:text-xl text-stone-900">ATELIER NORD</span>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-stone-600">
+          <button data-nav-cat="All" class="nav-link text-stone-900 font-semibold hover:text-stone-900 transition-colors">New Arrivals</button>
+          <button data-nav-cat="Apparel" class="nav-link hover:text-stone-900 transition-colors">Apparel</button>
+          <button data-nav-cat="Accessories" class="nav-link hover:text-stone-900 transition-colors">Accessories</button>
+          <button data-nav-cat="Home & Tech" class="nav-link hover:text-stone-900 transition-colors">Home &amp; Tech</button>
+        </nav>
+      </div>
+
+      <!-- Search & Cart Actions -->
+      <div class="flex items-center gap-2.5 sm:gap-4 flex-1 sm:flex-initial justify-end">
+        <!-- Search Input -->
+        <div class="relative w-full max-w-[180px] sm:max-w-[240px] md:max-w-[260px]">
+          <svg class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" stroke-linecap="round" />
+          </svg>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Search studio objects..."
+            aria-label="Search products"
+            class="w-full pl-9 pr-3 py-2 text-sm bg-stone-100/90 hover:bg-stone-100 focus:bg-white border border-transparent focus:border-stone-300 rounded-xl outline-none transition-all placeholder:text-stone-400"
+          />
+        </div>
+
+        <!-- Cart Button -->
+        <button
+          id="openCartBtn"
+          aria-label="Open shopping cart"
+          class="relative inline-flex items-center gap-2 bg-stone-900 hover:bg-stone-800 active:scale-[0.98] text-white text-sm font-medium px-3.5 sm:px-4 py-2.5 rounded-xl shadow-sm transition-all cursor-pointer"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" stroke-linejoin="round"/>
+            <path d="M3 6h18" />
+            <path d="M16 10a4 4 0 0 1-8 0" stroke-linecap="round"/>
+          </svg>
+          <span class="hidden sm:inline">Cart</span>
+          <span
+            id="cartBadge"
+            class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold bg-white text-stone-900 rounded-full"
+          >0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Storefront Content -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+    
+    <!-- Minimalist Hero Header -->
+    <section class="mb-8 sm:mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-stone-200 pb-8">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-widest text-stone-500 mb-2">Autumn / Winter Collection</p>
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-stone-900">Everyday Objects, Refined.</h1>
+      </div>
+      <p class="text-sm sm:text-base text-stone-600 max-w-md leading-relaxed">
+        Thoughtfully engineered essentials crafted from anodized aluminum, full-grain leather, and stoneware ceramic.
+      </p>
+    </section>
+
+    <!-- Category & Sort Filter Bar -->
+    <section aria-label="Product filters" class="mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <!-- Category Pills -->
+      <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
+        <button data-category="All" class="filter-pill active px-4 py-2 rounded-xl text-sm font-medium transition-all cursor-pointer bg-stone-900 text-white shadow-sm whitespace-nowrap">
+          All Objects
+        </button>
+        <button data-category="Apparel" class="filter-pill px-4 py-2 rounded-xl text-sm font-medium transition-all cursor-pointer bg-white text-stone-600 hover:text-stone-900 hover:bg-stone-100 border border-stone-200 whitespace-nowrap">
+          Apparel
+        </button>
+        <button data-category="Accessories" class="filter-pill px-4 py-2 rounded-xl text-sm font-medium transition-all cursor-pointer bg-white text-stone-600 hover:text-stone-900 hover:bg-stone-100 border border-stone-200 whitespace-nowrap">
+          Accessories
+        </button>
+        <button data-category="Home & Tech" class="filter-pill px-4 py-2 rounded-xl text-sm font-medium transition-all cursor-pointer bg-white text-stone-600 hover:text-stone-900 hover:bg-stone-100 border border-stone-200 whitespace-nowrap">
+          Home &amp; Tech
+        </button>
+      </div>
+
+      <!-- Result Counter + Sort Dropdown -->
+      <div class="flex items-center justify-between sm:justify-end gap-3">
+        <span id="productCountLabel" class="text-xs font-medium text-stone-500">Showing 8 items</span>
+        <div class="relative">
+          <select
+            id="sortSelect"
+            aria-label="Sort products"
+            class="appearance-none bg-white border border-stone-200 hover:border-stone-300 text-stone-800 text-sm font-medium rounded-xl pl-3.5 pr-9 py-2 outline-none focus:border-stone-900 transition-colors cursor-pointer"
+          >
+            <option value="featured">Sort: Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="name-asc">Name: A to Z</option>
+          </select>
+          <svg class="w-4 h-4 text-stone-500 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="m6 9 6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- Responsive Product Grid -->
+    <section
+      id="productGrid"
+      aria-live="polite"
+      class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
+    >
+      <!-- Product Cards injected dynamically by JS -->
+    </section>
+
+    <!-- Empty Filter State -->
+    <div id="emptyState" class="hidden py-20 text-center bg-white rounded-3xl border border-stone-200/80">
+      <div class="w-12 h-12 rounded-2xl bg-stone-100 text-stone-500 flex items-center justify-center mx-auto mb-4">
+        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" stroke-linecap="round" />
+        </svg>
+      </div>
+      <h3 class="text-base font-semibold text-stone-900">No matching products found</h3>
+      <p class="text-sm text-stone-500 mt-1 mb-5">Try clearing your search query or switching categories.</p>
+      <button id="resetFiltersBtn" class="px-4 py-2 bg-stone-900 text-white text-sm font-medium rounded-xl hover:bg-stone-800 transition-colors cursor-pointer">
+        Reset Filters
+      </button>
+    </div>
+  </main>
+
+  <!-- Minimalist Footer -->
+  <footer class="border-t border-stone-200 bg-white mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-stone-500">
+      <div class="flex items-center gap-2 font-semibold text-stone-900">
+        <span>ATELIER NORD</span>
+        <span class="text-stone-300">&bull;</span>
+        <span class="font-normal text-stone-500">Toronto Studio</span>
+      </div>
+      <p class="text-xs text-stone-400">Curated studio essentials &middot; Carbon-neutral Canadian fulfillment</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification (Replaces alert()) -->
+  <div
+    id="toastBanner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300"
+  >
+    <div class="bg-stone-900 text-white text-sm font-medium px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2.5 border border-stone-700/60">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      <span id="toastMessage">Added to cart</span>
+    </div>
+  </div>
+
+  <!-- Slide-over Shopping Cart Drawer -->
+  <div id="cartDrawerOverlay" class="fixed inset-0 z-50 pointer-events-none">
+    <!-- Backdrop Blur -->
+    <div
+      id="cartBackdrop"
+      class="drawer-backdrop fixed inset-0 bg-stone-950/40 backdrop-blur-sm opacity-0 invisible"
+    ></div>
+
+    <!-- Drawer Panel -->
+    <aside
+      id="cartDrawerPanel"
+      aria-label="Shopping Cart"
+      class="drawer-panel fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl border-l border-stone-200 flex flex-col translate-x-full pointer-events-auto"
+    >
+      <!-- Drawer Header -->
+      <div class="px-6 py-5 border-b border-stone-200 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-bold text-stone-900">Your Cart</h2>
+          <p id="drawerItemSummary" class="text-xs text-stone-500 mt-0.5">0 items selected</p>
+        </div>
+        <button
+          id="closeCartBtn"
+          aria-label="Close cart"
+          class="p-2 rounded-xl text-stone-500 hover:text-stone-900 hover:bg-stone-100 transition-colors cursor-pointer"
+        >
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 6 6 18M6 6l12 12" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Cart Items Scroll Area -->
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto px-6 py-5 space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Checkout Confirmation Screen (Hidden until order placed) -->
+      <div id="checkoutSuccessView" class="hidden flex-1 flex-col items-center justify-center px-8 text-center">
+        <div class="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mb-4 border border-emerald-200">
+          <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="text-xs font-semibold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full mb-3">
+          Order Confirmed
+        </span>
+        <h3 class="text-xl font-bold text-stone-900">Thank you for your order!</h3>
+        <p id="orderReferenceText" class="text-sm text-stone-500 mt-2 leading-relaxed">
+          Reference #AN-84920. Your studio pieces are being prepared for dispatch.
+        </p>
+        <button
+          id="continueShoppingBtn"
+          class="mt-6 w-full py-3 px-4 bg-stone-900 hover:bg-stone-800 text-white text-sm font-medium rounded-xl transition-colors cursor-pointer"
+        >
+          Continue Shopping
+        </button>
+      </div>
+
+      <!-- Drawer Footer / Totals & Checkout -->
+      <div id="cartFooter" class="border-t border-stone-200 bg-stone-50/90 px-6 py-5 space-y-4">
+        <div class="space-y-2 text-sm">
+          <div class="flex justify-between text-stone-600">
+            <span>Subtotal</span>
+            <span id="subtotalValue" class="font-medium text-stone-900">$0.00</span>
+          </div>
+          <div class="flex justify-between text-stone-600">
+            <span>Estimated HST (13%)</span>
+            <span id="taxValue" class="font-medium text-stone-900">$0.00</span>
+          </div>
+          <div class="flex justify-between text-stone-600">
+            <span>Shipping</span>
+            <span id="shippingValue" class="font-medium text-emerald-700">Free</span>
+          </div>
+          <div class="pt-2.5 border-t border-stone-200 flex justify-between items-baseline">
+            <span class="text-base font-bold text-stone-900">Total (CAD)</span>
+            <span id="totalValue" class="text-xl font-bold text-stone-900">$0.00</span>
+          </div>
+        </div>
+
+        <button
+          id="checkoutBtn"
+          disabled
+          class="w-full py-3.5 px-5 bg-stone-900 hover:bg-stone-800 disabled:bg-stone-300 disabled:cursor-not-allowed text-white text-sm font-semibold rounded-xl shadow-sm transition-all flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <span>Proceed to Checkout</span>
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Application Logic & Procedural High-Resolution PNG Studio Renderer -->
+  <script>
+    (function () {
+      'use strict';
+
+      /**
+       * 1. PROCEDURAL HIGH-RES PNG GENERATOR
+       * Renders crisp, studio-lit illustrations onto a 560x560 transparent HTML5 Canvas
+       * and exports genuine `image/png` data URLs so every product uses a real <img> tag.
+       */
+      function renderProductPNG(type) {
+        const size = 560;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, size, size);
+
+        // Helper: soft studio floor contact shadow
+        function drawFloorShadow(cx, cy, rx, ry, alpha = 0.16) {
+          ctx.save();
+          const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, rx);
+          grad.addColorStop(0, `rgba(28, 25, 23, ${alpha})`);
+          grad.addColorStop(0.65, `rgba(28, 25, 23, ${alpha * 0.45})`);
+          grad.addColorStop(1, 'rgba(28, 25, 23, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+
+        // Helper: rounded rectangle path
+        function roundRect(x, y, w, h, r) {
+          ctx.beginPath();
+          ctx.moveTo(x + r, y);
+          ctx.lineTo(x + w - r, y);
+          ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+          ctx.lineTo(x + w, y + h - r);
+          ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+          ctx.lineTo(x + r, y + h);
+          ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+          ctx.lineTo(x, y + r);
+          ctx.quadraticCurveTo(x, y, x + r, y);
+          ctx.closePath();
+        }
+
+        switch (type) {
+          case 'sneakers': {
+            drawFloorShadow(280, 395, 195, 24, 0.2);
+            // Outsole
+            ctx.save();
+            const soleGrad = ctx.createLinearGradient(95, 330, 465, 385);
+            soleGrad.addColorStop(0, '#f5f5f4');
+            soleGrad.addColorStop(1, '#d6d3d1');
+            ctx.fillStyle = soleGrad;
+            roundRect(96, 334, 368, 46, 22);
+            ctx.fill();
+            ctx.strokeStyle = '#a8a29e';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Upper leather body
+            const upperGrad = ctx.createLinearGradient(120, 190, 440, 345);
+            upperGrad.addColorStop(0, '#ffffff');
+            upperGrad.addColorStop(0.6, '#f5f5f4');
+            upperGrad.addColorStop(1, '#e7e5e4');
+            ctx.fillStyle = upperGrad;
+            ctx.beginPath();
+            ctx.moveTo(106, 334);
+            ctx.quadraticCurveTo(104, 245, 155, 215);
+            ctx.lineTo(205, 232);
+            ctx.quadraticCurveTo(240, 238, 268, 195);
+            ctx.lineTo(355, 255);
+            ctx.quadraticCurveTo(458, 272, 462, 334);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = '#d6d3d1';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            // Suede heel tab accent (forest slate)
+            ctx.fillStyle = '#292524';
+            ctx.beginPath();
+            ctx.moveTo(112, 260);
+            ctx.quadraticCurveTo(126, 218, 155, 215);
+            ctx.lineTo(175, 265);
+            ctx.quadraticCurveTo(140, 275, 112, 260);
+            ctx.closePath();
+            ctx.fill();
+
+            // Minimalist side panel stitch & perforation dots
+            ctx.strokeStyle = '#d6d3d1';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(190, 332);
+            ctx.quadraticCurveTo(235, 278, 310, 282);
+            ctx.quadraticCurveTo(360, 285, 392, 332);
+            ctx.stroke();
+
+            ctx.fillStyle = '#a8a29e';
+            for (let i = 0; i < 4; i++) {
+              ctx.beginPath();
+              ctx.arc(245 + i * 24, 304, 2.5, 0, Math.PI * 2);
+              ctx.fill();
+            }
+
+            // Laces
+            ctx.strokeStyle = '#78716c';
+            ctx.lineWidth = 5;
+            ctx.lineCap = 'round';
+            for (let i = 0; i < 4; i++) {
+              const lx = 268 + i * 21;
+              const ly = 212 + i * 14;
+              ctx.beginPath();
+              ctx.moveTo(lx - 10, ly + 8);
+              ctx.lineTo(lx + 14, ly - 5);
+              ctx.stroke();
+            }
+            ctx.restore();
+            break;
+          }
+
+          case 'mug': {
+            drawFloorShadow(275, 428, 130, 20, 0.18);
+            ctx.save();
+            // Handle
+            ctx.strokeStyle = '#d6d3d1';
+            ctx.lineWidth = 24;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.arc(368, 285, 58, -Math.PI * 0.45, Math.PI * 0.45);
+            ctx.stroke();
+
+            ctx.strokeStyle = '#e7e5e4';
+            ctx.lineWidth = 16;
+            ctx.beginPath();
+            ctx.arc(368, 285, 58, -Math.PI * 0.43, Math.PI * 0.43);
+            ctx.stroke();
+
+            // Ceramic cylinder body
+            const bodyGrad = ctx.createLinearGradient(155, 170, 375, 415);
+            bodyGrad.addColorStop(0, '#fafaf9');
+            bodyGrad.addColorStop(0.45, '#e7e5e4');
+            bodyGrad.addColorStop(1, '#c7c2bc');
+            ctx.fillStyle = bodyGrad;
+            roundRect(160, 175, 215, 238, 28);
+            ctx.fill();
+
+            // Raw stoneware base band
+            const clayGrad = ctx.createLinearGradient(160, 365, 375, 415);
+            clayGrad.addColorStop(0, '#c29b7a');
+            clayGrad.addColorStop(1, '#8c6647');
+            ctx.fillStyle = clayGrad;
+            ctx.beginPath();
+            ctx.moveTo(160, 368);
+            ctx.lineTo(375, 368);
+            ctx.lineTo(375, 386);
+            ctx.quadraticCurveTo(375, 413, 347, 413);
+            ctx.lineTo(188, 413);
+            ctx.quadraticCurveTo(160, 413, 160, 386);
+            ctx.closePath();
+            ctx.fill();
+
+            // Top rim & coffee surface
+            ctx.fillStyle = '#f5f5f4';
+            ctx.beginPath();
+            ctx.ellipse(267.5, 178, 107.5, 20, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#d6d3d1';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            ctx.fillStyle = '#4a2c18';
+            ctx.beginPath();
+            ctx.ellipse(267.5, 181, 94, 13, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+            break;
+          }
+
+          case 'keyboard': {
+            drawFloorShadow(280, 392, 215, 26, 0.22);
+            ctx.save();
+            // Aluminum CNC chassis
+            const frameGrad = ctx.createLinearGradient(70, 175, 490, 380);
+            frameGrad.addColorStop(0, '#57534e');
+            frameGrad.addColorStop(0.5, '#292524');
+            frameGrad.addColorStop(1, '#1c1917');
+            ctx.fillStyle = frameGrad;
+            roundRect(70, 185, 420, 192, 22);
+            ctx.fill();
+
+            // Inner plate
+            ctx.fillStyle = '#18181b';
+            roundRect(84, 198, 392, 164, 14);
+            ctx.fill();
+
+            // Keycaps grid (75% compact layout)
+            const rows = [
+              { cols: 13, y: 208, h: 24 },
+              { cols: 13, y: 238, h: 24 },
+              { cols: 12, y: 268, h: 24 },
+              { cols: 11, y: 298, h: 24 },
+            ];
+            rows.forEach((row, rIdx) => {
+              const totalW = 376;
+              const gap = 5;
+              const keyW = (totalW - gap * (row.cols - 1)) / row.cols;
+              for (let c = 0; c < row.cols; c++) {
+                const kx = 92 + c * (keyW + gap);
+                const isAccent = (rIdx === 0 && c === 0) || (rIdx === 2 && c === row.cols - 1);
+                ctx.fillStyle = isAccent ? '#d97706' : (c === 0 || c === row.cols - 1 ? '#a8a29e' : '#f5f5f4');
+                roundRect(kx, row.y, keyW, row.h, 5);
+                ctx.fill();
+              }
+            });
+
+            // Bottom row + spacebar
+            const bottomSpecs = [34, 34, 34, 166, 34, 34, 34];
+            let bx = 92;
+            bottomSpecs.forEach((w, idx) => {
+              ctx.fillStyle = idx === 3 ? '#e7e5e4' : '#a8a29e';
+              roundRect(bx, 328, w, 24, 5);
+              ctx.fill();
+              bx += w + 5;
+            });
+            ctx.restore();
+            break;
+          }
+
+          case 'tote': {
+            drawFloorShadow(280, 448, 150, 22, 0.2);
+            ctx.save();
+            // Back leather strap
+            ctx.strokeStyle = '#5c3419';
+            ctx.lineWidth = 14;
+            ctx.beginPath();
+            ctx.moveTo(215, 220);
+            ctx.bezierCurveTo(215, 105, 345, 105, 345, 220);
+            ctx.stroke();
+
+            // Tote bag main body
+            const leatherGrad = ctx.createLinearGradient(145, 200, 415, 435);
+            leatherGrad.addColorStop(0, '#9a5b32');
+            leatherGrad.addColorStop(0.5, '#7c431e');
+            leatherGrad.addColorStop(1, '#582d12');
+            ctx.fillStyle = leatherGrad;
+            ctx.beginPath();
+            ctx.moveTo(155, 212);
+            ctx.lineTo(405, 212);
+            ctx.lineTo(388, 418);
+            ctx.quadraticCurveTo(386, 434, 370, 434);
+            ctx.lineTo(190, 434);
+            ctx.quadraticCurveTo(174, 434, 172, 418);
+            ctx.closePath();
+            ctx.fill();
+
+            // Subtle center seam & stitching
+            ctx.strokeStyle = 'rgba(255, 237, 213, 0.28)';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([5, 5]);
+            ctx.strokeRect(168, 224, 224, 198);
+            ctx.setLineDash([]);
+
+            // Front leather handle
+            ctx.strokeStyle = '#8b4d25';
+            ctx.lineWidth = 15;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(210, 242);
+            ctx.bezierCurveTo(210, 118, 350, 118, 350, 242);
+            ctx.stroke();
+
+            // Brass rivets
+            ctx.fillStyle = '#fbbf24';
+            [
+              [210, 238],
+              [350, 238],
+            ].forEach(([rx, ry]) => {
+              ctx.beginPath();
+              ctx.arc(rx, ry, 5, 0, Math.PI * 2);
+              ctx.fill();
+            });
+            ctx.restore();
+            break;
+          }
+
+          case 'headphones': {
+            drawFloorShadow(280, 435, 145, 20, 0.2);
+            ctx.save();
+            // Headband arc
+            ctx.strokeStyle = '#292524';
+            ctx.lineWidth = 22;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.arc(280, 265, 132, Math.PI * 1.05, Math.PI * 1.95);
+            ctx.stroke();
+
+            // Cushion top pad
+            ctx.strokeStyle = '#57534e';
+            ctx.lineWidth = 12;
+            ctx.beginPath();
+            ctx.arc(280, 268, 124, Math.PI * 1.25, Math.PI * 1.75);
+            ctx.stroke();
+
+            // Brushed steel sliders
+            ctx.strokeStyle = '#d6d3d1';
+            ctx.lineWidth = 10;
+            ctx.beginPath();
+            ctx.moveTo(150, 260);
+            ctx.lineTo(156, 315);
+            ctx.moveTo(410, 260);
+            ctx.lineTo(404, 315);
+            ctx.stroke();
+
+            // Left & Right Earcups
+            [
+              { x: 132, y: 295, padX: 168 },
+              { x: 374, y: 295, padX: 368 },
+            ].forEach((cup, idx) => {
+              const shellGrad = ctx.createLinearGradient(cup.x, cup.y, cup.x + 54, cup.y + 115);
+              shellGrad.addColorStop(0, '#44403c');
+              shellGrad.addColorStop(1, '#1c1917');
+              ctx.fillStyle = shellGrad;
+              roundRect(cup.x, cup.y, 54, 115, 26);
+              ctx.fill();
+
+              // Plush memory foam cushion
+              ctx.fillStyle = '#57534e';
+              roundRect(idx === 0 ? cup.x + 36 : cup.x - 16, cup.y + 6, 34, 103, 17);
+              ctx.fill();
+            });
+            ctx.restore();
+            break;
+          }
+
+          case 'lamp': {
+            drawFloorShadow(280, 442, 130, 18, 0.2);
+            ctx.save();
+            // Warm light cone glow
+            const glowGrad = ctx.createRadialGradient(310, 240, 15, 310, 320, 175);
+            glowGrad.addColorStop(0, 'rgba(253, 224, 71, 0.35)');
+            glowGrad.addColorStop(0.6, 'rgba(253, 224, 71, 0.10)');
+            glowGrad.addColorStop(1, 'rgba(253, 224, 71, 0)');
+            ctx.fillStyle = glowGrad;
+            ctx.beginPath();
+            ctx.moveTo(255, 205);
+            ctx.lineTo(425, 420);
+            ctx.lineTo(195, 420);
+            ctx.closePath();
+            ctx.fill();
+
+            // Heavy matte base
+            const baseGrad = ctx.createLinearGradient(155, 405, 325, 435);
+            baseGrad.addColorStop(0, '#44403c');
+            baseGrad.addColorStop(1, '#1c1917');
+            ctx.fillStyle = baseGrad;
+            roundRect(155, 408, 170, 24, 12);
+            ctx.fill();
+
+            // Brass articulated stem
+            ctx.strokeStyle = '#d97706';
+            ctx.lineWidth = 10;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            ctx.moveTo(215, 408);
+            ctx.lineTo(185, 268);
+            ctx.lineTo(295, 175);
+            ctx.stroke();
+
+            // Joint pivot
+            ctx.fillStyle = '#1c1917';
+            ctx.beginPath();
+            ctx.arc(185, 268, 9, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Dome shade
+            const shadeGrad = ctx.createLinearGradient(240, 145, 385, 225);
+            shadeGrad.addColorStop(0, '#44403c');
+            shadeGrad.addColorStop(1, '#1c1917');
+            ctx.fillStyle = shadeGrad;
+            ctx.beginPath();
+            ctx.moveTo(245, 208);
+            ctx.bezierCurveTo(255, 138, 365, 138, 378, 208);
+            ctx.closePath();
+            ctx.fill();
+
+            // Warm bulb rim
+            ctx.fillStyle = '#fef08a';
+            ctx.beginPath();
+            ctx.ellipse(311.5, 208, 65, 9, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+            break;
+          }
+
+          case 'sunglasses': {
+            drawFloorShadow(280, 365, 185, 18, 0.16);
+            ctx.save();
+            // Subtle temple arms behind frames
+            ctx.strokeStyle = '#44403c';
+            ctx.lineWidth = 10;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(105, 245);
+            ctx.lineTo(155, 205);
+            ctx.moveTo(455, 245);
+            ctx.lineTo(405, 205);
+            ctx.stroke();
+
+            // Acetate tortoise/espresso frames
+            ctx.fillStyle = '#292524';
+            // Bridge
+            roundRect(256, 238, 48, 16, 8);
+            ctx.fill();
+
+            // Left & Right frame rims
+            roundRect(96, 224, 172, 118, 34);
+            ctx.fill();
+            roundRect(292, 224, 172, 118, 34);
+            ctx.fill();
+
+            // Polarized gradient lenses
+            const lensGrad = ctx.createLinearGradient(110, 236, 250, 330);
+            lensGrad.addColorStop(0, '#0f766e');
+            lensGrad.addColorStop(0.5, '#134e4a');
+            lensGrad.addColorStop(1, '#1c1917');
+
+            ctx.fillStyle = lensGrad;
+            roundRect(110, 238, 144, 90, 24);
+            ctx.fill();
+            roundRect(306, 238, 144, 90, 24);
+            ctx.fill();
+
+            // Specular lens reflection streak
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.18)';
+            ctx.beginPath();
+            ctx.moveTo(132, 242);
+            ctx.lineTo(164, 242);
+            ctx.lineTo(136, 322);
+            ctx.lineTo(118, 322);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(328, 242);
+            ctx.lineTo(360, 242);
+            ctx.lineTo(332, 322);
+            ctx.lineTo(314, 322);
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+            break;
+          }
+
+          case 'bottle':
+          default: {
+            drawFloorShadow(280, 448, 95, 16, 0.19);
+            ctx.save();
+            // Carry loop & cap
+            ctx.strokeStyle = '#292524';
+            ctx.lineWidth = 10;
+            ctx.beginPath();
+            ctx.arc(280, 115, 26, Math.PI, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.fillStyle = '#1c1917';
+            roundRect(244, 112, 72, 36, 10);
+            ctx.fill();
+
+            // Brushed steel collar
+            ctx.fillStyle = '#d6d3d1';
+            ctx.fillRect(248, 148, 64, 14);
+
+            // Insulated powder-coated bottle body (Sage Slate)
+            const bottleGrad = ctx.createLinearGradient(212, 162, 348, 435);
+            bottleGrad.addColorStop(0, '#64748b');
+            bottleGrad.addColorStop(0.35, '#475569');
+            bottleGrad.addColorStop(1, '#1e293b');
+            ctx.fillStyle = bottleGrad;
+
+            ctx.beginPath();
+            ctx.moveTo(248, 162);
+            ctx.quadraticCurveTo(214, 178, 214, 218);
+            ctx.lineTo(214, 412);
+            ctx.quadraticCurveTo(214, 435, 238, 435);
+            ctx.lineTo(322, 435);
+            ctx.quadraticCurveTo(346, 435, 346, 412);
+            ctx.lineTo(346, 218);
+            ctx.quadraticCurveTo(346, 178, 312, 162);
+            ctx.closePath();
+            ctx.fill();
+
+            // Vertical studio highlight
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.14)';
+            roundRect(232, 200, 14, 210, 7);
+            ctx.fill();
+            ctx.restore();
+            break;
+          }
+        }
+
+        return canvas.toDataURL('image/png');
+      }
+
+      /**
+  <!-- Application Logic & Real Studio Product Photography -->
+  <script>
+    (function () {
+      'use strict';
+
+      /**
+       * 1. CURATED CATALOG DATA (Real High-Resolution Product Photography)
+       */
+      const PRODUCTS = [
+        {
+          id: 'prod-1',
+          name: 'Kanso Low-Top Leather Sneakers',
+          category: 'Apparel',
+          price: 185.00,
+          badge: 'Bestseller',
+          subtitle: 'Full-grain Italian calfskin & natural crepe sole',
+          imageUrl: 'https://images.unsplash.com/photo-1549298916-b41d501d3772?auto=format&fit=crop&w=900&q=85',
+        },
+        {
+          id: 'prod-2',
+          name: 'Haku Stoneware Pour-Over Mug',
+          category: 'Home & Tech',
+          price: 38.00,
+          badge: 'Hand-Glazed',
+          subtitle: 'Speckled mineral glaze with raw clay foot ring',
+          imageUrl: 'https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=900&q=85',
+        },
+        {
+          id: 'prod-3',
+          name: 'Tactile 75% CNC Mechanical Keyboard',
+          category: 'Home & Tech',
+          price: 240.00,
+          badge: 'Studio Pick',
+          subtitle: 'Anodized aluminum frame, hot-swappable tactile switches',
+          imageUrl: 'https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=900&q=85',
+        },
+        {
+          id: 'prod-4',
+          name: 'Vesper Vegetable-Tanned Tote',
+          category: 'Accessories',
+          price: 215.00,
+          badge: 'Limited',
+          subtitle: 'Saddle-stitched cognac leather with brass hardware',
+          imageUrl: 'https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85',
+        },
+        {
+          id: 'prod-5',
+          name: 'Aether ANC Wireless Headphones',
+          category: 'Home & Tech',
+          price: 295.00,
+          badge: 'New',
+          subtitle: '40-hour battery, brushed steel yoke, acoustic foam',
+          imageUrl: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=85',
+        },
+        {
+          id: 'prod-6',
+          name: 'Solis Articulated Brass Desk Lamp',
+          category: 'Home & Tech',
+          price: 145.00,
+          badge: null,
+          subtitle: 'Warm 2700K dimmable LED with weighted matte base',
+          imageUrl: 'https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=85',
+        },
+        {
+          id: 'prod-7',
+          name: 'Onda Polarized Acetate Sunglasses',
+          category: 'Accessories',
+          price: 130.00,
+          badge: null,
+          subtitle: 'Hand-cured cellulose acetate with anti-reflective lenses',
+          imageUrl: 'https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=900&q=85',
+        },
+        {
+          id: 'prod-8',
+          name: 'Fjord Vacuum Insulated Flask 750ml',
+          category: 'Accessories',
+          price: 46.00,
+          badge: 'Eco Essential',
+          subtitle: '18/8 surgical stainless steel, 24h cold retention',
+          imageUrl: 'https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=900&q=85',
+        },
+      ];
+
+      // Safe SVG fallback handler in case of network restrictions
+      window.handleProductImageError = function (imgEl, productName) {
+        imgEl.onerror = null;
+        const label = encodeURIComponent(productName || 'Atelier Nord');
+        imgEl.src = 'https://placehold.co/800x800/f5f5f4/44403c?text=' + label;
+      };
+
+      /**
+       * 2. APPLICATION STATE
+       */
+      const state = {
+        activeCategory: 'All',
+        sortBy: 'featured',
+        searchQuery: '',
+        cart: [], // Array of { productId, quantity }
+        isCartOpen: false,
+        orderConfirmed: false,
+      };
+
+      const TAX_RATE = 0.13; // 13% HST
+
+      // DOM References
+      const productGrid = document.getElementById('productGrid');
+      const emptyState = document.getElementById('emptyState');
+      const productCountLabel = document.getElementById('productCountLabel');
+      const searchInput = document.getElementById('searchInput');
+      const sortSelect = document.getElementById('sortSelect');
+      const categoryButtons = document.querySelectorAll('.filter-pill');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+      const brandLogo = document.getElementById('brandLogo');
+
+      // Cart Drawer DOM References
+      const openCartBtn = document.getElementById('openCartBtn');
+      const closeCartBtn = document.getElementById('closeCartBtn');
+      const cartBackdrop = document.getElementById('cartBackdrop');
+      const cartDrawerPanel = document.getElementById('cartDrawerPanel');
+      const cartBadge = document.getElementById('cartBadge');
+      const drawerItemSummary = document.getElementById('drawerItemSummary');
+      const cartItemsContainer = document.getElementById('cartItemsContainer');
+      const cartFooter = document.getElementById('cartFooter');
+      const subtotalValue = document.getElementById('subtotalValue');
+      const taxValue = document.getElementById('taxValue');
+      const shippingValue = document.getElementById('shippingValue');
+      const totalValue = document.getElementById('totalValue');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+      const checkoutSuccessView = document.getElementById('checkoutSuccessView');
+      const orderReferenceText = document.getElementById('orderReferenceText');
+      const continueShoppingBtn = document.getElementById('continueShoppingBtn');
+
+      // Toast Banner
+      const toastBanner = document.getElementById('toastBanner');
+      const toastMessage = document.getElementById('toastMessage');
+      let toastTimeout = null;
+
+      function formatCurrency(amount) {
+        return new Intl.NumberFormat('en-CA', {
+          style: 'currency',
+          currency: 'CAD',
+        }).format(amount);
+      }
+
+      function showToast(message) {
+        toastMessage.textContent = message;
+        toastBanner.classList.remove('opacity-0', 'translate-y-3');
+        toastBanner.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastBanner.classList.add('opacity-0', 'translate-y-3');
+          toastBanner.classList.remove('opacity-100', 'translate-y-0');
+        }, 2300);
+      }
+
+      /**
+       * 4. FILTERING & SORTING ENGINE
+       */
+      function getFilteredProducts() {
+        const query = state.searchQuery.trim().toLowerCase();
+
+        let filtered = PRODUCTS.filter((product) => {
+          const matchesCategory =
+            state.activeCategory === 'All' || product.category === state.activeCategory;
+          const matchesSearch =
+            !query ||
+            product.name.toLowerCase().includes(query) ||
+            product.subtitle.toLowerCase().includes(query) ||
+            product.category.toLowerCase().includes(query);
+          return matchesCategory && matchesSearch;
+        });
+
+        // Sort copy
+        const sorted = [...filtered];
+        switch (state.sortBy) {
+          case 'price-asc':
+            sorted.sort((a, b) => a.price - b.price);
+            break;
+          case 'price-desc':
+            sorted.sort((a, b) => b.price - a.price);
+            break;
+          case 'name-asc':
+            sorted.sort((a, b) => a.name.localeCompare(b.name));
+            break;
+          case 'featured':
+          default:
+            break;
+        }
+
+        return sorted;
+      }
+
+      function syncCategoryUI() {
+        categoryButtons.forEach((btn) => {
+          const isMatch = btn.dataset.category === state.activeCategory;
+          if (isMatch) {
+            btn.className =
+              'filter-pill active px-4 py-2 rounded-xl text-sm font-medium transition-all cursor-pointer bg-stone-900 text-white shadow-sm whitespace-nowrap';
+          } else {
+            btn.className =
+              'filter-pill px-4 py-2 rounded-xl text-sm font-medium transition-all cursor-pointer bg-white text-stone-600 hover:text-stone-900 hover:bg-stone-100 border border-stone-200 whitespace-nowrap';
+          }
+        });
+
+        navLinks.forEach((link) => {
+          const isMatch = link.dataset.navCat === state.activeCategory;
+          link.classList.toggle('text-stone-900', isMatch);
+          link.classList.toggle('font-semibold', isMatch);
+        });
+      }
+
+      /**
+       * 5. RENDER PRODUCT GRID
+       */
+      function renderProducts() {
+        const items = getFilteredProducts();
+        productCountLabel.textContent = `Showing ${items.length} ${items.length === 1 ? 'item' : 'items'}`;
+
+        if (items.length === 0) {
+          productGrid.innerHTML = '';
+          productGrid.classList.add('hidden');
+          emptyState.classList.remove('hidden');
+          return;
+        }
+
+        emptyState.classList.add('hidden');
+        productGrid.classList.remove('hidden');
+
+        productGrid.innerHTML = items
+          .map((product, index) => {
+            const delayMs = Math.min(index * 45, 360);
+            return `
+              <article
+                class="product-card card-enter bg-white rounded-3xl border border-stone-200/80 overflow-hidden flex flex-col justify-between group"
+                style="animation-delay: ${delayMs}ms"
+              >
+                <div>
+                  <!-- Real Studio Photography Frame -->
+                  <div class="relative aspect-square bg-stone-100 overflow-hidden">
+                    <span class="absolute top-3.5 left-3.5 z-10 text-[11px] font-medium tracking-wide px-2.5 py-1 rounded-lg bg-white/90 backdrop-blur-xs text-stone-700 border border-stone-200/70 shadow-2xs">
+                      ${product.category}
+                    </span>
+                    ${
+                      product.badge
+                        ? `<span class="absolute top-3.5 right-3.5 z-10 text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-stone-900/90 backdrop-blur-xs text-white shadow-xs">
+                            ${product.badge}
+                          </span>`
+                        : ''
+                    }
+                    <img
+                      src="${product.imageUrl}"
+                      alt="${product.name}"
+                      loading="lazy"
+                      onerror="window.handleProductImageError(this, '${product.name.replace(/'/g, '')}')"
+                      class="product-png w-full h-full object-cover object-center select-none pointer-events-none"
+                    />
+                  </div>
+
+                  <!-- Product Metadata -->
+                  <div class="p-5 pb-3">
+                    <div class="flex items-start justify-between gap-2">
+                      <h2 class="text-base font-semibold text-stone-900 leading-snug group-hover:text-stone-700 transition-colors">
+                        ${product.name}
+                      </h2>
+                    </div>
+                    <p class="text-xs text-stone-500 mt-1.5 line-clamp-2 leading-relaxed">
+                      ${product.subtitle}
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Price & Micro-Interaction Add Button -->
+                <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-3">
+                  <span class="text-lg font-bold tracking-tight text-stone-900">
+                    ${formatCurrency(product.price)}
+                  </span>
+                  <button
+                    type="button"
+                    data-add-id="${product.id}"
+                    class="add-to-cart-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 active:scale-95 text-white text-xs font-semibold transition-all shadow-xs cursor-pointer"
+                  >
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                      <path d="M12 5v14M5 12h14" stroke-linecap="round"/>
+                    </svg>
+                    <span>Add to Cart</span>
+                  </button>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+      }
+
+      /**
+       * 6. SHOPPING CART LOGIC & DRAWER RENDERING
+       */
+      function addToCart(productId, triggerButton = null) {
+        const product = PRODUCTS.find((p) => p.id === productId);
+        if (!product) return;
+
+        // If user previously completed an order, reset confirmation state
+        if (state.orderConfirmed) {
+          state.orderConfirmed = false;
+        }
+
+        const existing = state.cart.find((item) => item.productId === productId);
+        if (existing) {
+          existing.quantity += 1;
+        } else {
+          state.cart.push({ productId, quantity: 1 });
+        }
+
+        // Micro-interaction button feedback
+        if (triggerButton) {
+          const originalHTML = triggerButton.innerHTML;
+          triggerButton.classList.remove('bg-stone-900', 'hover:bg-stone-800');
+          triggerButton.classList.add('bg-emerald-700');
+          triggerButton.innerHTML = `
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <path d="M20 6 9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Added</span>
+          `;
+          setTimeout(() => {
+            triggerButton.classList.remove('bg-emerald-700');
+            triggerButton.classList.add('bg-stone-900', 'hover:bg-stone-800');
+            triggerButton.innerHTML = originalHTML;
+          }, 850);
+        }
+
+        updateCartUI(true);
+        showToast(`Added "${product.name}" to cart`);
+      }
+
+      function updateQuantity(productId, delta) {
+        const itemIndex = state.cart.findIndex((item) => item.productId === productId);
+        if (itemIndex === -1) return;
+
+        state.cart[itemIndex].quantity += delta;
+        if (state.cart[itemIndex].quantity <= 0) {
+          state.cart.splice(itemIndex, 1);
+        }
+        updateCartUI(false);
+      }
+
+      function removeFromCart(productId) {
+        state.cart = state.cart.filter((item) => item.productId !== productId);
+        updateCartUI(false);
+      }
+
+      function updateCartUI(pulseBadge = false) {
+        const totalItems = state.cart.reduce((sum, item) => sum + item.quantity, 0);
+        cartBadge.textContent = totalItems;
+
+        if (pulseBadge) {
+          cartBadge.classList.remove('badge-pulse');
+          void cartBadge.offsetWidth; // trigger reflow
+          cartBadge.classList.add('badge-pulse');
+        }
+
+        drawerItemSummary.textContent = `${totalItems} ${totalItems === 1 ? 'item' : 'items'} selected`;
+
+        // Handle confirmed order state
+        if (state.orderConfirmed) {
+          cartItemsContainer.classList.add('hidden');
+          cartFooter.classList.add('hidden');
+          checkoutSuccessView.classList.remove('hidden');
+          checkoutSuccessView.classList.add('flex');
+          return;
+        } else {
+          checkoutSuccessView.classList.add('hidden');
+          checkoutSuccessView.classList.remove('flex');
+          cartItemsContainer.classList.remove('hidden');
+          cartFooter.classList.remove('hidden');
+        }
+
+        if (state.cart.length === 0) {
+          cartItemsContainer.innerHTML = `
+            <div class="h-full flex flex-col items-center justify-center text-center py-12">
+              <div class="w-14 h-14 rounded-2xl bg-stone-100 text-stone-400 flex items-center justify-center mb-4">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z" stroke-linejoin="round"/>
+                  <path d="M3 6h18" />
+                  <path d="M16 10a4 4 0 0 1-8 0" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <p class="text-base font-semibold text-stone-900">Your cart is empty</p>
+              <p class="text-xs text-stone-500 mt-1 max-w-[220px]">
+                Explore our studio collection and add objects to begin your order.
+              </p>
+            </div>
+          `;
+          subtotalValue.textContent = formatCurrency(0);
+          taxValue.textContent = formatCurrency(0);
+          shippingValue.textContent = '—';
+          totalValue.textContent = formatCurrency(0);
+          checkoutBtn.disabled = true;
+          return;
+        }
+
+        let subtotal = 0;
+
+        cartItemsContainer.innerHTML = state.cart
+          .map((cartItem) => {
+            const product = PRODUCTS.find((p) => p.id === cartItem.productId);
+            if (!product) return '';
+            const lineTotal = product.price * cartItem.quantity;
+            subtotal += lineTotal;
+
+            return `
+              <div class="flex items-center gap-4 p-3 rounded-2xl bg-stone-50 border border-stone-200/80 transition-all">
+                <div class="w-16 h-16 rounded-xl bg-stone-100 border border-stone-200/70 overflow-hidden flex-shrink-0">
+                  <img
+                    src="${product.imageUrl}"
+                    alt="${product.name}"
+                    onerror="window.handleProductImageError(this, '${product.name.replace(/'/g, '')}')"
+                    class="w-full h-full object-cover object-center"
+                  />
+                </div>
+                <div class="flex-1 min-w-0">
+                  <div class="flex items-start justify-between gap-2">
+                    <h4 class="text-sm font-semibold text-stone-900 truncate">${product.name}</h4>
+                    <button
+                      type="button"
+                      data-remove-id="${product.id}"
+                      aria-label="Remove ${product.name}"
+                      class="text-stone-400 hover:text-rose-600 transition-colors p-0.5 cursor-pointer"
+                    >
+                      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </button>
+                  </div>
+                  <p class="text-xs text-stone-500 mt-0.5">${formatCurrency(product.price)} each</p>
+
+                  <div class="flex items-center justify-between mt-2.5">
+                    <div class="inline-flex items-center bg-white border border-stone-200 rounded-lg overflow-hidden">
+                      <button
+                        type="button"
+                        data-dec-id="${product.id}"
+                        aria-label="Decrease quantity"
+                        class="w-7 h-7 flex items-center justify-center text-stone-600 hover:bg-stone-100 transition-colors cursor-pointer"
+                      >&minus;</button>
+                      <span class="px-2.5 text-xs font-semibold text-stone-900">${cartItem.quantity}</span>
+                      <button
+                        type="button"
+                        data-inc-id="${product.id}"
+                        aria-label="Increase quantity"
+                        class="w-7 h-7 flex items-center justify-center text-stone-600 hover:bg-stone-100 transition-colors cursor-pointer"
+                      >+</button>
+                    </div>
+                    <span class="text-sm font-bold text-stone-900">${formatCurrency(lineTotal)}</span>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join('');
+
+        const shipping = subtotal >= 150 ? 0 : 12;
+        const tax = subtotal * TAX_RATE;
+        const total = subtotal + tax + shipping;
+
+        subtotalValue.textContent = formatCurrency(subtotal);
+        taxValue.textContent = formatCurrency(tax);
+        shippingValue.textContent = shipping === 0 ? 'Free' : formatCurrency(shipping);
+        shippingValue.className = shipping === 0 ? 'font-medium text-emerald-700' : 'font-medium text-stone-900';
+        totalValue.textContent = formatCurrency(total);
+        checkoutBtn.disabled = false;
+      }
+
+      function openCartDrawer() {
+        state.isCartOpen = true;
+        cartBackdrop.classList.remove('opacity-0', 'invisible');
+        cartBackdrop.classList.add('opacity-100', 'visible', 'pointer-events-auto');
+        cartDrawerPanel.classList.remove('translate-x-full');
+        cartDrawerPanel.classList.add('translate-x-0');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeCartDrawer() {
+        state.isCartOpen = false;
+        cartBackdrop.classList.add('opacity-0', 'invisible');
+        cartBackdrop.classList.remove('opacity-100', 'visible', 'pointer-events-auto');
+        cartDrawerPanel.classList.add('translate-x-full');
+        cartDrawerPanel.classList.remove('translate-x-0');
+        document.body.style.overflow = '';
+      }
+
+      /**
+       * 7. EVENT LISTENERS
+       */
+      // Category pill click
+      categoryButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.activeCategory = btn.dataset.category;
+          syncCategoryUI();
+          renderProducts();
+        });
+      });
+
+      // Top navigation category shortcuts
+      navLinks.forEach((link) => {
+        link.addEventListener('click', () => {
+          state.activeCategory = link.dataset.navCat;
+          syncCategoryUI();
+          renderProducts();
+        });
+      });
+
+      // Brand logo reset
+      brandLogo.addEventListener('click', (e) => {
+        e.preventDefault();
+        state.activeCategory = 'All';
+        state.searchQuery = '';
+        state.sortBy = 'featured';
+        searchInput.value = '';
+        sortSelect.value = 'featured';
+        syncCategoryUI();
+        renderProducts();
+      });
+
+      // Search input
+      searchInput.addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderProducts();
+      });
+
+      // Sort dropdown
+      sortSelect.addEventListener('change', (e) => {
+        state.sortBy = e.target.value;
+        renderProducts();
+      });
+
+      // Empty state reset button
+      resetFiltersBtn.addEventListener('click', () => {
+        state.activeCategory = 'All';
+        state.searchQuery = '';
+        searchInput.value = '';
+        syncCategoryUI();
+        renderProducts();
+      });
+
+      // Product Grid Add to Cart (Event Delegation)
+      productGrid.addEventListener('click', (e) => {
+        const addBtn = e.target.closest('[data-add-id]');
+        if (addBtn) {
+          addToCart(addBtn.dataset.addId, addBtn);
+        }
+      });
+
+      // Cart Items Controls (Event Delegation)
+      cartItemsContainer.addEventListener('click', (e) => {
+        const incBtn = e.target.closest('[data-inc-id]');
+        if (incBtn) {
+          updateQuantity(incBtn.dataset.incId, 1);
+          return;
+        }
+        const decBtn = e.target.closest('[data-dec-id]');
+        if (decBtn) {
+          updateQuantity(decBtn.dataset.decId, -1);
+          return;
+        }
+        const remBtn = e.target.closest('[data-remove-id]');
+        if (remBtn) {
+          removeFromCart(remBtn.dataset.removeId);
+        }
+      });
+
+      // Drawer Open / Close
+      openCartBtn.addEventListener('click', openCartDrawer);
+      closeCartBtn.addEventListener('click', closeCartDrawer);
+      cartBackdrop.addEventListener('click', closeCartDrawer);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && state.isCartOpen) {
+          closeCartDrawer();
+        }
+      });
+
+      // Checkout Flow
+      checkoutBtn.addEventListener('click', () => {
+        if (state.cart.length === 0) return;
+
+        checkoutBtn.disabled = true;
+        checkoutBtn.innerHTML = `
+          <svg class="w-4 h-4 animate-spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12a9 9 0 1 1-6.219-8.56" stroke-linecap="round"/>
+          </svg>
+          <span>Processing Order...</span>
+        `;
+
+        setTimeout(() => {
+          const orderNum = Math.floor(10000 + Math.random() * 90000);
+          orderReferenceText.textContent = `Reference #AN-${orderNum}. A receipt has been prepared and your studio items are queued for dispatch.`;
+          state.cart = [];
+          state.orderConfirmed = true;
+
+          // Restore button label for future orders
+          checkoutBtn.innerHTML = `
+            <span>Proceed to Checkout</span>
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M5 12h14M12 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          `;
+          updateCartUI(false);
+        }, 650);
+      });
+
+      continueShoppingBtn.addEventListener('click', () => {
+        state.orderConfirmed = false;
+        updateCartUI(false);
+        closeCartDrawer();
+      });
+
+      // Initial Boot
+      renderProducts();
+      updateCartUI(false);
+    })();
+  </script>
+</body>
+</html>

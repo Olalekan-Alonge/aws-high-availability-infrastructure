@@ -18,7 +18,7 @@ The proposed infrastructure uses a three-tier architecture deployed across two A
 - Amazon EC2 instances.
 - EC2 Auto Scaling Group.
 - Private application subnets.
-- NAT Gateway (proposed pending verification).
+- NAT Gateways (deployed; see operational evidence).
 - Security Groups.
 
 ### Data Tier
@@ -70,5 +70,5 @@ Amazon CloudWatch is proposed for infrastructure metrics, alarms, and operationa
 
 ## 8. Implementation Status
 
-This document describes the reference architecture. Route 53, CloudFront, WAF, NAT Gateways, RDS, and CloudWatch configurations must be independently verified before being classified as implemented.
+This document describes the reference architecture. The deployed stack includes WAF, ACM, NAT gateways, CloudWatch, and SNS. DNS is maintained at Dynadot; RDS, CloudFront, and Route 53 are not confirmed deployed. The four agreed operational tests are complete; see [section 15 of the operational guide](07-operational-guide.md#15-controlled-operational-tests--december-2-2026) for precise scope and evidence.
 

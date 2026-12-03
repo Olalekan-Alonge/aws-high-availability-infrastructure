@@ -65,8 +65,8 @@ The Auto Scaling Group adjusts application capacity according to configured scal
 - Testing and cost estimation
 
 ### Excluded from confirmed implementation
-Additional services such as Amazon RDS, CloudFront, Route 53 and AWS WAF remain proposed until separately deployed and verified.
+Amazon RDS, CloudFront, and Route 53 are not part of the confirmed deployment. AWS WAF and ACM are deployed; DNS is maintained at Dynadot. The storefront is a demonstration without real checkout/payment processing or a database tier.
 
 ## 8. Implementation Status
 
-This document describes the project objectives and reference architecture. Actual deployment status and test results will be documented separately using implementation evidence.
+The deployed demonstration and four agreed operational tests are complete as recorded on December 2, 2026. See [the test register](06-testing-and-validation.md) and [operational evidence](07-operational-guide.md#15-controlled-operational-tests--december-2-2026). The reference architecture is broader than the implemented static storefront; proposed components must not be presented as deployed.

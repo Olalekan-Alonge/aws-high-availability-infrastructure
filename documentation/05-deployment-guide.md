@@ -169,6 +169,6 @@ When the environment is no longer required:
 
 ## 8. Implementation Status
 
-This document describes the deployment procedure.
+This document is a reference deployment procedure, not an instruction to redeploy the working site. The active deployment uses `retail-ecommerce-personal/`. The four agreed operational tests and cleanup are complete as of December 2, 2026; the final Terraform plan reported no changes. See [recorded evidence](07-operational-guide.md#15-controlled-operational-tests--december-2-2026). No new apply is required by that result.
 
 Each deployment activity must be supported by AWS console evidence, configuration records, or testing results before being marked as completed.

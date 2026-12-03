@@ -39,5 +39,4 @@ costs and cost optimization recommendations.
 
 ## Implementation Status
 
-Cost estimates will be prepared using the actual
-infrastructure configuration and deployment region.
+The four agreed operational tests and temporary-resource cleanup are complete as of December 2, 2026; see [operational evidence](../documentation/07-operational-guide.md#15-controlled-operational-tests--december-2-2026). Production resources remain deployed in us-east-2 and continue to incur charges. No final billing audit or comprehensive monthly cost calculation was performed by the test sequence. Any future estimate must use the actual deployed configuration and current prices; test completion is not a claim of zero ongoing cost.
