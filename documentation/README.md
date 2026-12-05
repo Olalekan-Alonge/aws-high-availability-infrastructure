@@ -13,6 +13,7 @@ Technical documentation for the design, deployment, security, testing, and opera
 | [05 — Deployment Guide](05-deployment-guide.md) | Infrastructure deployment sequence |
 | [06 — Testing and Validation](06-testing-and-validation.md) | Availability, scalability and security tests |
 | [07 — Operational Guide](07-operational-guide.md) | Monitoring and troubleshooting |
+| [09 — Challenges and Lessons Learned](09-challenges-and-lessons-learned.md) | Implementation challenges, potential risks, mitigations and 25 key lessons |
 
 ## Project Objectives
 
