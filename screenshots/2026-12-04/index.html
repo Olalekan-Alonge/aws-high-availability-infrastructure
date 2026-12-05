@@ -1,0 +1,60 @@
+<!doctype html><html><meta charset="utf-8"><title>Retail AWS evidence gallery</title><style>body{font:17px system-ui;max-width:1250px;margin:36px auto;padding:20px;background:#f5f7fb;color:#172033}section{background:white;padding:24px;margin:24px 0;border-radius:14px}img{display:block;max-width:100%;max-height:720px;object-fit:contain;object-position:left top}a{color:#175ca8}p{line-height:1.6}</style><h1>Retail E-Commerce AWS · Evidence 1–17</h1><p>Collected December 4, 2026. Historical test dates remain visible in the evidence. Local collection only; AWS resources unchanged. Some screenshots contain AWS account/resource identifiers. Nothing has been published to GitHub.</p>
+<section><h2>01 · Architecture</h2><p>Existing architecture diagram copied from the project; not a console screenshot.</p>
+<p><a href="01-architecture.png">01-architecture.png</a></p><a href="01-architecture.png"><img loading="lazy" src="01-architecture.png" alt="Architecture"></a>
+</section>
+<section><h2>02 · Live storefront</h2><p>Authentic capture of the observed page.</p>
+<p><a href="02-live-storefront.jpg">02-live-storefront.jpg</a></p><a href="02-live-storefront.jpg"><img loading="lazy" src="02-live-storefront.jpg" alt="Live storefront"></a>
+</section>
+<section><h2>03 · Shopping cart</h2><p>Authentic capture of the observed page.</p>
+<p><a href="03-shopping-cart.jpg">03-shopping-cart.jpg</a></p><a href="03-shopping-cart.jpg"><img loading="lazy" src="03-shopping-cart.jpg" alt="Shopping cart"></a>
+</section>
+<section><h2>04 · VPC resource map</h2><p>Authentic capture of the observed page.</p>
+<p><a href="04-vpc-resource-map.jpg">04-vpc-resource-map.jpg</a></p><a href="04-vpc-resource-map.jpg"><img loading="lazy" src="04-vpc-resource-map.jpg" alt="VPC resource map"></a>
+</section>
+<section><h2>05 · ALB and healthy targets</h2><p>Authentic capture of the observed page.</p>
+<p><a href="05a-alb-details.jpg">05a-alb-details.jpg</a></p><a href="05a-alb-details.jpg"><img loading="lazy" src="05a-alb-details.jpg" alt="ALB and healthy targets"></a>
+<p><a href="05b-healthy-targets.jpg">05b-healthy-targets.jpg</a></p><a href="05b-healthy-targets.jpg"><img loading="lazy" src="05b-healthy-targets.jpg" alt="ALB and healthy targets"></a>
+</section>
+<section><h2>06 · ACM and HTTPS</h2><p>Authentic capture of the observed page.</p>
+<p><a href="06a-acm-issued.jpg">06a-acm-issued.jpg</a></p><a href="06a-acm-issued.jpg"><img loading="lazy" src="06a-acm-issued.jpg" alt="ACM and HTTPS"></a>
+<p><a href="06b-https-listener.jpg">06b-https-listener.jpg</a></p><a href="06b-https-listener.jpg"><img loading="lazy" src="06b-https-listener.jpg" alt="ACM and HTTPS"></a>
+</section>
+<section><h2>07 · DNS CNAME records</h2><p>Saved Dynadot CNAME settings. Inputs truncate long values visually; no settings were changed.</p>
+<p><a href="07a-dynadot-dns-settings.jpg">07a-dynadot-dns-settings.jpg</a></p><a href="07a-dynadot-dns-settings.jpg"><img loading="lazy" src="07a-dynadot-dns-settings.jpg" alt="DNS CNAME records"></a>
+<p><a href="07b-dynadot-cname-records.jpg">07b-dynadot-cname-records.jpg</a></p><a href="07b-dynadot-cname-records.jpg"><img loading="lazy" src="07b-dynadot-cname-records.jpg" alt="DNS CNAME records"></a>
+</section>
+<section><h2>08 · WAF configuration</h2><p>Authentic capture of the observed page.</p>
+<p><a href="08a-waf-rules.jpg">08a-waf-rules.jpg</a></p><a href="08a-waf-rules.jpg"><img loading="lazy" src="08a-waf-rules.jpg" alt="WAF configuration"></a>
+<p><a href="08b-waf-alb-association.jpg">08b-waf-alb-association.jpg</a></p><a href="08b-waf-alb-association.jpg"><img loading="lazy" src="08b-waf-alb-association.jpg" alt="WAF configuration"></a>
+</section>
+<section><h2>09 · WAF metrics</h2><p>Historical managed-rule label metrics, including NoUserAgent_Header. Aggregate chart is supporting evidence, not a unique trace of the controlled 403 request. Original 403 terminal screenshot unavailable.</p>
+<p><a href="09-waf-managed-rule-metrics.jpg">09-waf-managed-rule-metrics.jpg</a></p><a href="09-waf-managed-rule-metrics.jpg"><img loading="lazy" src="09-waf-managed-rule-metrics.jpg" alt="WAF metrics"></a>
+</section>
+<section><h2>10 · CPU scale-out</h2><p>Activity history identifies AlarmHigh triggering CPU policy and desired capacity 2 to 3 on December 2.</p>
+<p><a href="10-cpu-triggered-scale-out.jpg">10-cpu-triggered-scale-out.jpg</a></p><a href="10-cpu-triggered-scale-out.jpg"><img loading="lazy" src="10-cpu-triggered-scale-out.jpg" alt="CPU scale-out"></a>
+</section>
+<section><h2>11 · Capacity cleanup</h2><p>The captured termination was a user-requested/manual cleanup from 3 to 2. This image does not prove automatic scale-in.</p>
+<p><a href="11a-manual-capacity-cleanup.jpg">11a-manual-capacity-cleanup.jpg</a></p><a href="11a-manual-capacity-cleanup.jpg"><img loading="lazy" src="11a-manual-capacity-cleanup.jpg" alt="Capacity cleanup"></a>
+<p><a href="11b-two-instance-baseline.jpg">11b-two-instance-baseline.jpg</a></p><a href="11b-two-instance-baseline.jpg"><img loading="lazy" src="11b-two-instance-baseline.jpg" alt="Capacity cleanup"></a>
+</section>
+<section><h2>12 · S3 restore</h2><p>Successful SSM restoration of the storefront file from S3, checksums and served response. This is not a full infrastructure disaster-recovery screenshot.</p>
+<p><a href="12-s3-restore-success.jpg">12-s3-restore-success.jpg</a></p><a href="12-s3-restore-success.jpg"><img loading="lazy" src="12-s3-restore-success.jpg" alt="S3 restore"></a>
+</section>
+<section><h2>13 · Monitoring alarms</h2><p>CloudWatch alarm inventory; low-CPU scaling alarm is In alarm, while three operational alarms and high-CPU alarm are OK.</p>
+<p><a href="13-monitoring-alarms.jpg">13-monitoring-alarms.jpg</a></p><a href="13-monitoring-alarms.jpg"><img loading="lazy" src="13-monitoring-alarms.jpg" alt="Monitoring alarms"></a>
+</section>
+<section><h2>14 · ALB error alarm</h2><p>Historical ALB 5xx graph and actual threshold-triggered email. Not the earlier manually forced notification test.</p>
+<p><a href="14a-alb-error-history-graph.jpg">14a-alb-error-history-graph.jpg</a></p><a href="14a-alb-error-history-graph.jpg"><img loading="lazy" src="14a-alb-error-history-graph.jpg" alt="ALB error alarm"></a>
+<p><a href="14b-threshold-alarm-email.jpg">14b-threshold-alarm-email.jpg</a></p><a href="14b-threshold-alarm-email.jpg"><img loading="lazy" src="14b-threshold-alarm-email.jpg" alt="ALB error alarm"></a>
+</section>
+<section><h2>15 · Recovery notification</h2><p>Actual recovery history and December 2 recovery email.</p>
+<p><a href="15-alarm-recovery-history.jpg">15-alarm-recovery-history.jpg</a></p><a href="15-alarm-recovery-history.jpg"><img loading="lazy" src="15-alarm-recovery-history.jpg" alt="Recovery notification"></a>
+<p><a href="15b-recovery-email.jpg">15b-recovery-email.jpg</a></p><a href="15b-recovery-email.jpg"><img loading="lazy" src="15b-recovery-email.jpg" alt="Recovery notification"></a>
+</section>
+<section><h2>16 · Terraform verification</h2><p>Current successful validation plus a separately labeled historical no-change plan. Original plan terminal screenshot unavailable.</p>
+<a href="16-terraform-verification.html">Open validation evidence report</a>
+</section>
+<section><h2>17 · GitHub documentation</h2><p>Authentic capture of the observed page.</p>
+<p><a href="17-github-documentation.jpg">17-github-documentation.jpg</a></p><a href="17-github-documentation.jpg"><img loading="lazy" src="17-github-documentation.jpg" alt="GitHub documentation"></a>
+</section>
+</html>

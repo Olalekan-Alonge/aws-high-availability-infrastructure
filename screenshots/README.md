@@ -44,4 +44,13 @@ This directory stores screenshots demonstrating the actual deployment, configura
 
 ## 5. Implementation Status
 
-The four agreed tests are complete as of December 2, 2026. Observed terminal output and supplied chat screenshots are summarized in [Operational Guide section 15](../documentation/07-operational-guide.md#15-controlled-operational-tests--december-2-2026). This update does not copy screenshots from the user's Desktop or claim this folder contains a complete evidence archive. Only observed results are marked passed.
+The four agreed tests are recorded in [Operational Guide section 15](../documentation/07-operational-guide.md#15-controlled-operational-tests--december-2-2026). A collection of 23 images and a validation report was assembled on December 4, 2026. Historical test timestamps remain visible; collection did not rerun failure tests or change AWS resources.
+
+- [Evidence files, numbered 1–17](2026-12-04/)
+- [HTML gallery](2026-12-04/index.html) — download and open locally; GitHub displays HTML source.
+- [Download the gallery and evidence ZIP](retail-project-evidence-2026-12-04.zip)
+- [Deployed architecture](../architecture/README.md)
+
+The collection includes the storefront/cart, VPC map, ALB/targets, ACM/HTTPS, DNS, WAF, scaling activity, S3 restore, alarms, notification emails, and GitHub documentation. Item 16 is a report of successful December 4 Terraform validation and the separately labeled December 2 no-change plan, not a terminal screenshot. The original WAF HTTP 403 and plan terminal screenshots are unavailable. The WAF chart contains aggregate metrics, not a unique request trace. The captured capacity cleanup was manual; it does not demonstrate automatic scale-in. The restore evidence covers the storefront file, not a full infrastructure rebuild.
+
+AWS account and resource identifiers remain visible in console evidence. Email screenshots exclude unsubscribe links and unrelated inbox content. Credentials, private keys, Terraform state, and local variable files are not included.

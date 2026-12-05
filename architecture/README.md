@@ -1,5 +1,19 @@
 # AWS Retail E-Commerce Architecture
 
+## Deployed architecture — December 2, 2026
+
+![Deployed AWS storefront architecture](retail-deployed-architecture.png)
+
+- [Editable diagrams.net diagram](retail-deployed-architecture.drawio)
+- [Scalable SVG](retail-deployed-architecture.svg)
+- [PNG preview](retail-deployed-architecture.png)
+
+This diagram reflects the active `retail-ecommerce-personal/` configuration and observed deployment. It shows two Availability Zones, public ALB/NAT subnets, private EC2 storefront servers, regional WAF, ACM, S3 release storage, IAM, SSM, CloudWatch, and SNS. Dynadot supplies external DNS. CIDRs shown are Terraform defaults, not a fresh live subnet inventory. IAM is an account-level service shown in the operations panel for readability; connections to S3/SSM use NAT rather than VPC endpoints. Service associations are logical, not packet-routing hops.
+
+Official icon source: [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/), July 31, 2026 package. Selected original SVG assets are retained in `assets/aws/`. AWS icons and logo remain AWS trademarks and do not imply endorsement. Run `python3 architecture/build_diagram.py` from the project root to rebuild the SVG and diagrams.net source using these local assets.
+
+The older diagrams and reference three-tier proposal below are retained as historical design material. The deployed static storefront has no RDS database, CloudFront distribution, Route 53 zone, or payment backend.
+
 ## Project Overview
 
 This directory contains the architecture design for a highly available, scalable, and secure AWS retail e-commerce infrastructure.
