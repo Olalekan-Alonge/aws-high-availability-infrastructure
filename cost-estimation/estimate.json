@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-05",
+  "region": "us-east-2",
+  "currency": "USD",
+  "hours_per_month": "730",
+  "status": "Independent planning model, not an AWS export or invoice",
+  "items": [
+    {"name": "EC2 t3.micro hours", "quantity": "1460", "unit_rate": "0.0104"},
+    {"name": "Assumed gp3 GB-month", "quantity": "16", "unit_rate": "0.08"},
+    {"name": "Zonal NAT gateway hours", "quantity": "1460", "unit_rate": "0.045"},
+    {"name": "Assumed NAT GB processed", "quantity": "10", "unit_rate": "0.045"},
+    {"name": "ALB hours", "quantity": "730", "unit_rate": "0.0225"},
+    {"name": "ALB LCU-hour allowance", "quantity": "730", "unit_rate": "0.008"},
+    {"name": "Public IPv4 address hours", "quantity": "2920", "unit_rate": "0.005"},
+    {"name": "WAF ACL-month", "quantity": "1", "unit_rate": "5"},
+    {"name": "WAF rule or group reference-month", "quantity": "3", "unit_rate": "1"},
+    {"name": "WAF million requests", "quantity": "1", "unit_rate": "0.60"},
+    {"name": "Standard alarm metric-month allowance", "quantity": "5", "unit_rate": "0.10"},
+    {"name": "S3 Standard GB-month allowance", "quantity": "1", "unit_rate": "0.023"},
+    {"name": "S3 GET requests", "quantity": "1000", "unit_rate": "0.0000004"},
+    {"name": "S3 PUT requests", "quantity": "100", "unit_rate": "0.000005"},
+    {"name": "SNS publish requests", "quantity": "100", "unit_rate": "0.0000005"},
+    {"name": "SNS email deliveries", "quantity": "100", "unit_rate": "0.00002"},
+    {"name": "Gross internet egress GB allowance", "quantity": "10", "unit_rate": "0.09"}
+  ]
+}
