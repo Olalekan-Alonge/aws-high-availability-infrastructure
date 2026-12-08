@@ -1,10 +1,10 @@
-# AWS Retail E-Commerce Infrastructure — Project Overview
+# Atelier Nord — AWS E-Commerce Infrastructure Project Overview
 
 > **Historical project record:** the demonstration was decommissioned December 5, 2026. The storefront is offline and the AWS account remains open. See the [teardown record](08-teardown-2026-12-05.md). Runbooks apply only to a future authorized deployment; proposed extensions are not implemented features.
 
 ## 1. Business Background
 
-A growing retail e-commerce business requires a reliable, scalable, and secure cloud infrastructure to support its online storefront.
+Atelier Nord — Curated Essentials is the retail brand presented in this project's demonstration storefront. The project models its need for reliable, scalable and secure cloud infrastructure to serve an online product catalogue and demonstration shopping cart.
 
 The business needs an infrastructure design that can accommodate changing customer traffic, maintain application availability, and support future growth.
 

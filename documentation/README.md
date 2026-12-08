@@ -1,4 +1,4 @@
-# Technical Documentation
+# Atelier Nord — Technical Documentation
 
 [View the complete project portfolio, screenshots, results and lessons](../README.md).
 
