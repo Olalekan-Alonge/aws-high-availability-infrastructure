@@ -1,4 +1,4 @@
-# Atelier Nord — Highly Available E-Commerce Infrastructure on AWS
+# Atelier Nord — Retail E-Commerce Infrastructure on AWS
 
 A completed AWS infrastructure project for the **Atelier Nord — Curated Essentials** demonstration storefront. Built with Terraform, the project demonstrates private EC2 hosting, multi-AZ networking, load balancing, automatic scale-out, HTTPS, WAF protection, monitoring and recovery of a storefront release.
 
