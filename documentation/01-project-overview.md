@@ -1,5 +1,7 @@
 # AWS Retail E-Commerce Infrastructure — Project Overview
 
+> **Historical project record:** the demonstration was decommissioned December 5, 2026. The storefront is offline and the AWS account remains open. See the [teardown record](08-teardown-2026-12-05.md). Runbooks apply only to a future authorized deployment; proposed extensions are not implemented features.
+
 ## 1. Business Background
 
 A growing retail e-commerce business requires a reliable, scalable, and secure cloud infrastructure to support its online storefront.
@@ -65,7 +67,7 @@ The Auto Scaling Group adjusts application capacity according to configured scal
 - Testing and cost estimation
 
 ### Excluded from confirmed implementation
-Amazon RDS, CloudFront, and Route 53 are not part of the confirmed deployment. AWS WAF and ACM are deployed; DNS is maintained at Dynadot. The storefront is a demonstration without real checkout/payment processing or a database tier.
+Amazon RDS, CloudFront, and Route 53 are not part of the confirmed deployment. AWS WAF and ACM were deployed; DNS is maintained at Dynadot. The storefront is a demonstration without real checkout/payment processing or a database tier.
 
 ## 8. Implementation Status
 

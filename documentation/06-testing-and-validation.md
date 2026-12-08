@@ -1,5 +1,7 @@
 # AWS Retail E-Commerce — Testing and Validation
 
+> **Historical project record:** the demonstration was decommissioned December 5, 2026. The storefront is offline and the AWS account remains open. See the [teardown record](08-teardown-2026-12-05.md). Runbooks apply only to a future authorized deployment; proposed extensions are not implemented features.
+
 ## 1. Testing Overview
 
 This document defines the testing procedures for validating the availability, scalability, connectivity, and security of the AWS retail e-commerce infrastructure.
@@ -111,7 +113,7 @@ Broader network/security audits, AZ-failure simulations, automatic scale-in, and
 
 ## 10. Testing Evidence
 
-Evidence summaries and command identifiers are retained in the operational guide. Screenshots supplied in chat have not been automatically copied into this directory. Do not claim a complete raw-output or screenshot archive exists.
+Evidence summaries and command identifiers are retained in the operational guide. Curated screenshots are published in the [evidence gallery](../screenshots/README.md). They support the recorded results but are not a complete raw-output archive.
 
 Do not mark a test as successful until the corresponding result has been observed and recorded.
 

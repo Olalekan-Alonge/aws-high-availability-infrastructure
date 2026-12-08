@@ -1,5 +1,7 @@
 # AWS Infrastructure Cost Estimate
 
+**December 5 teardown update:** the modeled infrastructure has now been removed. The figures below describe the historical deployed configuration and the approximate cost of rebuilding it, not ongoing charges for those deleted resources. See the [teardown verification](../documentation/08-teardown-2026-12-05.md). Account-wide zero cost is not certified; shared resources remain and cross-region inspection was restricted.
+
 **Planning estimate: US$129.50/month, or US$1,554.06/year**, for the two-server retail demonstration in **US East (Ohio), `us-east-2`**. Prepared December 5, 2026. This is an On-Demand model at 730 hours/month, before tax, credits, discounts and applicable free allowances—not an AWS invoice or a spending cap.
 
 The estimate combines repository configuration with explicit storage and traffic assumptions. It does not claim every quantity was measured in the live account. No AWS resources were changed to prepare this report.
@@ -33,7 +35,7 @@ Extra decimals make the arithmetic reproducible. Annual cost uses the unrounded 
 - **Traffic is budgeted, not measured:** 5 GB NAT processing per gateway, one million WAF requests, 10 GB internet egress and 1 average ALB LCU. These are independent allowances. The LCU allowance is conservative, not a prediction of 730 GB of actual traffic. AWS charges the greatest applicable LCU dimension per hour.
 - [WAF](../retail-ecommerce-personal/waf.tf): one regional ACL, AWS Common and Known Bad Inputs managed groups, and one per-IP rate rule. Paid Bot Control, CAPTCHA, Marketplace rules, extra body inspection and capacity above the included WCU allowance are excluded.
 - [Monitoring](../retail-ecommerce-personal/monitoring.tf): three operational alarms plus two target-tracking alarms. Five standard metrics are budgeted at gross list price; free allowances may reduce the bill. No custom metrics, detailed monitoring, dashboards or log ingestion are budgeted.
-- [Releases](../retail-ecommerce-personal/storefront-release.tf): an existing S3 bucket holds release objects. The S3 line is a small project allocation, **not the cost of the entire shared bucket**. Other objects and retained versions require separate accounting.
+- [Releases](../retail-ecommerce-personal/storefront-release.tf): an existing S3 bucket held the project release before teardown. The S3 line is a small project allocation, **not the cost of the entire shared bucket**. Other objects and retained versions require separate accounting.
 - [HTTPS](../retail-ecommerce-personal/https.tf): ACM is modeled as a non-exportable public certificate used with the ALB, with no additional certificate charge. Exportable certificates and Private CA are excluded.
 - Domain registration/renewal at Dynadot is separate. Use the current registrar invoice and currency; no CAD/USD conversion is assumed. No Route 53 hosted zone is included.
 
@@ -82,4 +84,4 @@ Rates reviewed December 5, 2026; select Ohio where a region selector is availabl
 
 Compare actual charges for the same calendar interval in Cost Explorer by service and usage type. Review NAT hours/bytes, IPv4 hours, EC2 hours/credits, EBS, ALB hours/LCUs, WAF and monitoring. Attribute shared resources carefully. Add taxes, registrar charges, snapshots/retained versions, cross-AZ/region traffic, API usage and resources outside this repository where applicable. Review billing exports before publishing them.
 
-The [operational tests](../documentation/07-operational-guide.md#15-controlled-operational-tests--december-2-2026) are separate from cost estimation. Completion does not establish zero ongoing cost. This update supplies the planning model and recommendations; **actual billing reconciliation and the calculator export remain uncompleted**.
+The [operational tests](../documentation/07-operational-guide.md#15-controlled-operational-tests--december-2-2026) are separate from cost estimation. Completion does not establish zero ongoing cost. This update supplies the planning model and recommendations; **the calculator export remains unavailable. A preliminary billing review was completed during teardown, but delayed final billing and account-wide reconciliation were not verified**.

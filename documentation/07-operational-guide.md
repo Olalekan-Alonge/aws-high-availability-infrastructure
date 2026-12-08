@@ -1,5 +1,7 @@
 # AWS Retail E-Commerce — Operational and Troubleshooting Guide
 
+> **Historical project record:** the demonstration was decommissioned December 5, 2026. The storefront is offline and the AWS account remains open. See the [teardown record](08-teardown-2026-12-05.md). Runbooks apply only to a future authorized deployment; proposed extensions are not implemented features.
+
 ## 1. Purpose
 
 This document describes operational procedures and troubleshooting practices for the AWS retail e-commerce infrastructure.
@@ -126,7 +128,7 @@ Evidence below was observed in the user's terminal during the guided deployment.
 
 Temporary scale-out increased desired capacity from 2 to 3. Instance `i-06bb5fcadc78bc63a`, launched with template version 4, passed ALB health checks. SSM command `23ddb05f-bf50-4dac-ac2c-9fe67bc8cd79` returned Success, exit code 0, Apache `active`, and matching SHA-256 values for both `/var/www/html/index.html` and the response from `http://127.0.0.1/`. Its output included `PASS: Apache serves the approved storefront`.
 
-The test instance was explicitly terminated with desired-capacity decrement. Subsequent group inspection showed desired capacity 2 and only the original instances `i-05b983ce3ffd0bffc` and `i-0871eb8b64588a64e`, both Healthy/InService. These original instances still use launch-template version 2 and have the storefront deployed through SSM; future instances use the latest template. No rolling replacement of the original servers was performed.
+The test instance was explicitly terminated with desired-capacity decrement. Subsequent group inspection showed desired capacity 2 and only the original instances `i-05b983ce3ffd0bffc` and `i-0871eb8b64588a64e`, both Healthy/InService. At that checkpoint, these original instances used launch-template version 2 and have the storefront deployed through SSM; future instances use the latest template. No rolling replacement of the original servers was performed.
 
 The post-startup-test `terraform plan -input=false -no-color`, after renewing an expired login, returned: **No changes. Your infrastructure matches the configuration.** This check preceded the monitoring additions in section 13; it is not a post-monitoring drift check.
 
@@ -316,7 +318,7 @@ The approved manual alarm-transition and automatic recovery notification test pa
 
 ### Deployment status and scope
 
-These components are already deployed. Prior checks established that the custom hostname resolved to the ALB, the ACM certificate was issued, HTTPS served the site, HTTP redirected to HTTPS, and the regional WAF ACL was associated with the ALB. The commands below are a runbook for future diagnosis; they were not rerun while writing this section.
+These components were deployed before teardown. Prior checks established that the custom hostname resolved to the ALB, the ACM certificate was issued, HTTPS served the site, HTTP redirected to HTTPS, and the regional WAF ACL was associated with the ALB. The commands below are a runbook for future diagnosis; they were not rerun while writing this section.
 
 TLS terminates at the ALB. The ALB forwards HTTP to the private web servers on port 80. DNS is maintained outside Terraform at the authoritative provider (Dynadot in the deployment session). Terraform manages the certificate, listeners, WAF, and association; its DNS outputs are instructions, not DNS-provider resources.
 
@@ -474,6 +476,6 @@ Cleanup deleted the temporary rule and target group. Verification showed only th
 
 ### Completion and scope boundaries
 
-The four agreed exercises are complete, with supporting evidence and verified removal of temporary AWS test resources. Original servers and production resources were retained. Capacity reduction was manual; recovery covered the storefront file on one server. Automatic scale-in, broader WAF coverage, and full infrastructure disaster recovery are optional additional validation outside this completed scope, not unfinished steps in the agreed sequence. Section 12 describes ongoing operational considerations.
+The four agreed exercises are complete, with supporting evidence and verified removal of temporary AWS test resources. Original servers and deployment resources were retained at the December 2 test checkpoint; they were subsequently removed on December 5. Capacity reduction was manual; recovery covered the storefront file on one server. Automatic scale-in, broader WAF coverage, and full infrastructure disaster recovery are optional additional validation outside this completed scope, not unfinished steps in the agreed sequence. Section 12 describes ongoing operational considerations.
 
 After cleanup on December 2, `terraform -chdir=/Users/lexyalonge/Downloads/aws-high-availability-infrastructure/retail-ecommerce-personal plan -input=false -no-color` completed with **No changes. Your infrastructure matches the configuration.** No apply was needed. This verifies the configuration Terraform manages; it does not discover arbitrary unmanaged resources or independently verify ignored desired capacity. Separate checks above established the two-instance baseline and removal of the temporary listener rule and target group.

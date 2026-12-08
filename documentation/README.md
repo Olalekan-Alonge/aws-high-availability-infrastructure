@@ -13,8 +13,9 @@ Technical documentation for the design, deployment, security, testing, and opera
 | [05 — Deployment Guide](05-deployment-guide.md) | Infrastructure deployment sequence |
 | [06 — Testing and Validation](06-testing-and-validation.md) | Availability, scalability and security tests |
 | [07 — Operational Guide](07-operational-guide.md) | Monitoring and troubleshooting |
+| [08 — Teardown Record](08-teardown-2026-12-05.md) | Resource removal, recovery material and verification limits |
 | [09 — Challenges and Lessons Learned](09-challenges-and-lessons-learned.md) | Implementation challenges, potential risks, mitigations and 25 key lessons |
-| [Reviewed Screenshot Evidence](../screenshots/2026-12-07-reviewed/README.md) | Eight selected historical screenshots with captions, limits and duplicate-review decisions |
+| [Reviewed Screenshot Evidence](../screenshots/2026-12-07-reviewed/README.md) | Historical infrastructure screenshots with technical captions |
 
 ## Project Objectives
 
@@ -25,7 +26,9 @@ Technical documentation for the design, deployment, security, testing, and opera
 - Infrastructure monitoring.
 - Operational reliability.
 
-## Implementation Status
+## Final Project Status
+
+The demonstration was completed and then decommissioned on December 5, 2026. The storefront is offline; the AWS account remains open. See the [teardown record](08-teardown-2026-12-05.md). Deployment, test and screenshot records below describe the historical environment.
 
 The deployed demonstration and four agreed operational tests are complete as of December 2, 2026. The [results register](06-testing-and-validation.md) summarizes outcomes; [Operational Guide section 15](07-operational-guide.md#15-controlled-operational-tests--december-2-2026) records evidence, scope, cleanup, and the final no-changes Terraform plan. Capacity reduction was manual and recovery covered the storefront file. Broader reference-design scenarios are not additional completion requirements.
 

@@ -2,7 +2,7 @@
 
 Reviewed and added December 7, 2026. These are historical screenshots supplied by the project owner, **not a new deployment or live inspection**. The infrastructure was decommissioned December 5; the AWS account remains open. Upload date is not capture date. Where timestamps are absent, no exact capture time is asserted.
 
-Eight of sixteen submissions were selected for additional technical detail. Existing gallery images remain unchanged. Selected originals contain visible AWS account/resource identifiers and console display names, but no visible passwords, access keys, session tokens, private keys, state contents or unsubscribe links. Images were copied unchanged; captions interpret their scope without modifying evidence.
+The images supplement the original gallery with instance, networking and monitoring details. Captions describe what each screenshot establishes and its limitations.
 
 ## 1. Three-instance test capacity
 
@@ -51,28 +51,3 @@ Shows the separate web-server security group with one inbound and two outbound e
 ![Low CPU target tracking alarm details](08-low-cpu-target-tracking-alarm.png)
 
 Shows the policy-managed low-CPU alarm in ALARM: average CPU below 42% for 15 of 15 one-minute datapoints, with actions enabled. This is a scaling signal, not an application outage. It does **not prove that an instance was automatically terminated**. See the [operational test record](../../documentation/07-operational-guide.md#15-controlled-operational-tests--december-2-2026) for actual scaling and cleanup evidence.
-
-## Selection decisions for all 16 submissions
-
-Numbers refer to the order supplied by the owner.
-
-| Submission | Decision | Reason |
-| --- | --- | --- |
-| 1: three-instance Auto Scaling view | Included | Adds test-capacity/protection detail to the existing activity log. |
-| 2: threshold alarm email | Omitted | Same event already documented by `14b-threshold-alarm-email.jpg`; existing image is more focused. |
-| 3: EC2 instance details | Included | Adds private addressing, IAM role, IMDSv2 and key-pair settings. |
-| 4: EC2 metric charts | Included | Adds CPU, network and credit views. |
-| 5: cropped subnet list | Omitted | Less complete than submission 6. |
-| 6: private subnet details | Included | Adds concrete subnet settings and CIDRs. |
-| 7: internet gateway | Omitted | Attachment/connectivity already represented in the existing VPC resource map. |
-| 8: cropped NACL tab | Omitted | Submission 9 includes the actual rules. |
-| 9: complete NACL rules | Included | Adds default allow-all NACL evidence with an explicit limitation. |
-| 10: ALB security group | Included | Distinct ALB group summary. |
-| 11: web security group | Included | Distinct backend group summary. |
-| 12: public route-table associations | Omitted | Association information already represented in the VPC map; route entries are not shown. |
-| 13: cropped alarm header | Omitted | Incomplete and already covered by existing alarm evidence. |
-| 14: ALB alarm details | Omitted | Overlaps the existing alarm inventory and more informative error-history graph. |
-| 15: low-CPU alarm | Included | Adds the metric graph and policy-managed alarm details. |
-| 16: healthy target summary | Omitted | Existing `05b-healthy-targets.jpg` shows both registered targets, AZs and healthy status. |
-
-These are semantic overlap decisions, not claims that every omitted file is byte-identical. No uploaded originals were deleted. The previously collected [gallery](../2026-12-04/) retains the stronger overlapping evidence.

@@ -1,5 +1,7 @@
 # AWS Infrastructure Testing and Validation
 
+> **Historical evidence:** the project infrastructure was decommissioned December 5, 2026. The storefront is offline. See the [teardown record](../documentation/08-teardown-2026-12-05.md).
+
 This directory contains test procedures, validation
 results, and performance evidence for the AWS
 high-availability infrastructure project.

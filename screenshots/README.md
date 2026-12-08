@@ -6,7 +6,7 @@ This directory stores screenshots demonstrating the actual deployment, configura
 
 ### Reviewed additions — December 7, 2026
 
-[Eight curated infrastructure screenshots](2026-12-07-reviewed/README.md) add instance settings, metrics, subnet/NACL details, security-group summaries and scaling context. Sixteen submissions were reviewed; eight overlapping or weaker views were omitted. The gallery includes captions, evidence limits and all selection decisions. These are historical images: the deployment was removed December 5, 2026, and the AWS account remains open.
+[Eight curated infrastructure screenshots](2026-12-07-reviewed/README.md) add instance settings, metrics, subnet/NACL details, security-group summaries and scaling context. The gallery includes technical captions and evidence limits. These are historical images: the deployment was removed December 5, 2026, and the AWS account remains open.
 
 ## 2. Screenshot Categories
 

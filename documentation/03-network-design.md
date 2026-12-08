@@ -1,5 +1,7 @@
 # AWS Retail E-Commerce — Network Design and Configuration
 
+> **Historical project record:** the demonstration was decommissioned December 5, 2026. The storefront is offline and the AWS account remains open. See the [teardown record](08-teardown-2026-12-05.md). Runbooks apply only to a future authorized deployment; proposed extensions are not implemented features.
+
 ## 1. Network Architecture Overview
 
 The proposed network architecture uses Amazon Virtual Private Cloud (VPC) to provide an isolated and controlled networking environment for the retail e-commerce application.
@@ -111,7 +113,7 @@ The design should account for:
 
 ## 12. Implementation and Verification Status
 
-This document describes the proposed network design, including addressing examples that are not a verified inventory. The deployed demonstration and four agreed tests are complete; see [operational evidence](07-operational-guide.md#15-controlled-operational-tests--december-2-2026). The active VPC is `vpc-0a285d8db2339e7bb` in us-east-2; NAT gateways and public/private subnet resources were included in the final no-changes Terraform refresh.
+This document describes the proposed network design, including addressing examples that are not a verified inventory. The deployed demonstration and four agreed tests are complete; see [operational evidence](07-operational-guide.md#15-controlled-operational-tests--december-2-2026). The historical VPC was `vpc-0a285d8db2339e7bb` in us-east-2; NAT gateways and public/private subnet resources were included in the final no-changes Terraform refresh.
 
 The VPC CIDR, subnet CIDRs, route tables, NAT Gateway deployment, Security Groups and Network ACL rules must be compared with the actual AWS environment before being reported as deployed.
 
