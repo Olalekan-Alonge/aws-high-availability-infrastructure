@@ -14,6 +14,7 @@ Technical documentation for the design, deployment, security, testing, and opera
 | [06 — Testing and Validation](06-testing-and-validation.md) | Availability, scalability and security tests |
 | [07 — Operational Guide](07-operational-guide.md) | Monitoring and troubleshooting |
 | [09 — Challenges and Lessons Learned](09-challenges-and-lessons-learned.md) | Implementation challenges, potential risks, mitigations and 25 key lessons |
+| [Reviewed Screenshot Evidence](../screenshots/2026-12-07-reviewed/README.md) | Eight selected historical screenshots with captions, limits and duplicate-review decisions |
 
 ## Project Objectives
 
