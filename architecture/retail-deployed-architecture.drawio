@@ -5,8 +5,8 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="2" value="Retail E-Commerce | Deployed AWS Architecture" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=36;fontColor=#232F3E;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
-          <mxGeometry as="geometry" x="60" y="24" width="955.8" height="44" />
+        <mxCell id="2" value="Atelier Nord - Retail E-Commerce | Deployed AWS Architecture" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=36;fontColor=#232F3E;fontStyle=1;strokeColor=none;fillColor=none;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="60" y="24" width="1274.3999999999999" height="44" />
         </mxCell>
         <mxCell id="3" value="shop.lexyalonge.dev  •  US East (Ohio), us-east-2  •  Evidence baseline: December 2, 2026" style="text;html=0;align=left;verticalAlign=middle;whiteSpace=wrap;fontFamily=Arial;fontSize=19;fontColor=#566573;fontStyle=0;strokeColor=none;fillColor=none;" vertex="1" parent="1">
           <mxGeometry as="geometry" x="60" y="75" width="997.6899999999999" height="27" />

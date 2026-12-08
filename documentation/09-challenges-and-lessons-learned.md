@@ -1,6 +1,6 @@
 # Project Challenges and Lessons Learned
 
-Prepared December 5, 2026 for the Retail E-Commerce AWS infrastructure project in `us-east-2`.
+Prepared December 5, 2026 for the Atelier Nord - Retail E-Commerce AWS infrastructure project in `us-east-2`.
 
 The demonstration used Terraform, a two-AZ VPC, private EC2 instances, an Application Load Balancer, Auto Scaling, NAT gateways, ACM, WAF, S3 release storage, Systems Manager, CloudWatch and SNS. It provided a demonstration storefront, not a production payment or order-processing backend. The infrastructure was subsequently decommissioned at the owner's request; the AWS account remains open.
 

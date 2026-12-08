@@ -1,4 +1,4 @@
-# AWS Retail E-Commerce — Security Design
+# Atelier Nord - Retail E-Commerce — Security Design
 
 > **Historical project record:** the demonstration was decommissioned December 5, 2026. The storefront is offline and the AWS account remains open. See the [teardown record](08-teardown-2026-12-05.md). Runbooks apply only to a future authorized deployment; proposed extensions are not implemented features.
 

@@ -1,4 +1,4 @@
-# AWS Retail E-Commerce Architecture
+# Atelier Nord - Retail E-Commerce — AWS Architecture
 
 > **Historical evidence:** the project infrastructure was decommissioned December 5, 2026. The storefront is offline. See the [teardown record](../documentation/08-teardown-2026-12-05.md).
 

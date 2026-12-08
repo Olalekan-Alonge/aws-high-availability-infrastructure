@@ -38,7 +38,7 @@ def line(points,color=ink,dash=False,arrow=True):
 def service(key,x,y,title,sub):
  icon(key,x,y);text(x+74,y+23,title,21,bold=True)
  for i,s in enumerate(sub):text(x+74,y+49+i*23,s,17)
-text(60,60,'Retail E-Commerce | Deployed AWS Architecture',36,bold=True)
+text(60,60,'Atelier Nord - Retail E-Commerce | Deployed AWS Architecture',36,bold=True)
 text(60,94,'shop.lexyalonge.dev  •  US East (Ohio), us-east-2  •  Evidence baseline: December 2, 2026',19,color='#566573')
 icon('user',100,145);text(174,169,'Customers / browser',22,bold=True);text(174,197,'HTTPS storefront',18)
 box(690,135,480,90,fill='#F5F7FA');text(715,168,'Dynadot DNS — outside AWS',22,bold=True);text(715,197,'shop CNAME → ALB DNS name',18)
